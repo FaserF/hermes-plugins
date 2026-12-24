@@ -52,9 +52,6 @@ No extra runtime configuration keys detected — uses repository defaults.
 | Plugin | Path | Description |
 | :--- | :--- | :--- |
 | **PGVector Memory** | [`plugins/pgvector/`](plugins/pgvector/) | Hybrid PG19 `vector(384)` HNSW + German `tsvector`/`pg_trgm` RRF memory provider with tiered ONNX embeddings, feedback learning, folded recall HTML, and 30-day compaction |
-| **Telegram Intelligence** | [`plugins/telegram-intelligence/`](plugins/telegram-intelligence/) | Canonical 10-topic SSoT router, semantic coalescing live cards, self-healing CI cards, silent auto-pin dashboards, Bot API 9.x HTML, and deduplicated audit worker |
-| **Reply Footer** | [`plugins/reply-footer/`](plugins/reply-footer/) | Single-line HTML OmniRoute model, latency, and token footer compatible with Telegram `parse_mode="HTML"` |
-| **Custom Commands** | [`plugins/custom-commands/`](plugins/custom-commands/) | Env-configured Telegram slash commands, Home Assistant bridge, live notification helpers, card/topic routing, and agent telemetry |
 | **Jarvis Fleet** | [`plugins/jarvis-fleet/`](plugins/jarvis-fleet/) | Unified Webapp & Desktop fleet health, AGY quota, finance, GameSeerr, shop, news, and memory summary API |
 | **OmniDesk** | [`plugins/omnidesk/`](plugins/omnidesk/) | Rust HID/keyboard/ambilight/tray daemon, firmware tools, and Windows 11 LampArray UMDF driver |
 | **OpenWiki Hub** | [`plugins/openwiki-hub/`](plugins/openwiki-hub/) | Living repository wiki explorer & architecture visualizer web app |
@@ -86,7 +83,7 @@ Use [`scripts/sync_hermes_plugins.sh`](scripts/sync_hermes_plugins.sh) to pull a
 
 ```bash
 HERMES_PLUGINS_TARGET_DIR=/opt/data/plugins \
-HERMES_PLUGINS_LIST="pgvector telegram-intelligence reply-footer custom-commands jarvis-fleet" \
+HERMES_PLUGINS_LIST="pgvector jarvis-fleet" \
 HERMES_RELOAD_CMD="s6-svc -r /run/service/main-hermes" \
 bash scripts/sync_hermes_plugins.sh
 ```
@@ -96,7 +93,8 @@ All personal IDs, topic thread IDs, and service endpoints are strictly loaded fr
 ## 📚 Documentation
 
 - Plugin manifests (`plugin.yaml`) document provided hooks, tools, and dashboard APIs inside each plugin directory.
-- Shared vector, Telegram Bot API 9.x, and topic contracts come from [`faserf-ai-core`](https://github.com/FaserF/repo-template).
+- Shared vector contracts come from [`faserf-ai-core`](https://github.com/FaserF/repo-template).
+- Telegram routing, reply footers, custom HA commands, live cards, and the native Hermes platform connector live in [`FaserF/AegisBot`](https://github.com/FaserF/AegisBot) (`hermes_plugin/aegisbot`).
 
 ## 🔗 Automatic FaserF Ecosystem Connectors
 

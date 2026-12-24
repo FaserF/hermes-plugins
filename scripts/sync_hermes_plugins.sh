@@ -5,7 +5,7 @@ REPO_URL="${HERMES_PLUGINS_REPO_URL:-https://github.com/FaserF/hermes-plugins.gi
 BRANCH="${HERMES_PLUGINS_BRANCH:-main}"
 CLONE_DIR="${HERMES_PLUGINS_CLONE_DIR:-/opt/hermes-plugins-src}"
 TARGET_DIR="${HERMES_PLUGINS_TARGET_DIR:-/opt/data/plugins}"
-PLUGINS_LIST="${HERMES_PLUGINS_LIST:-pgvector telegram-intelligence reply-footer custom-commands jarvis-fleet}"
+PLUGINS_LIST="${HERMES_PLUGINS_LIST:-pgvector jarvis-fleet}"
 RELOAD_CMD="${HERMES_RELOAD_CMD:-}"
 
 if ! command -v git >/dev/null 2>&1; then

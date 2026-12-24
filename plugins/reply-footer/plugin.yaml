@@ -1,9 +1,0 @@
-name: reply-footer
-version: 2.0.0
-description: Single-line HTML OmniRoute model, latency, and token footer for Hermes chat replies
-author: FaserF
-license: MIT
-provides_hooks:
-  - post_api_request
-  - transform_llm_output
-  - on_session_reset
