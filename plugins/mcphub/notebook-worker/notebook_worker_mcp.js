@@ -185,6 +185,17 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
   ],
 }));
 
+async function callNotebookMcpAgents(body, timeoutMs) {
+  try {
+    return await callNotebookApi('/_internal/mcp/agents', 'POST', body, timeoutMs);
+  } catch (err) {
+    if (/404|not_found/i.test(String(err.message))) {
+      return await callNotebookApi('/mcp/agents', 'POST', body, timeoutMs);
+    }
+    throw err;
+  }
+}
+
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args = {} } = request.params;
   try {
@@ -212,7 +223,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     if (name === 'notebook_power_standby') {
       const act = args.action || 'status';
       const rpcName = act === 'standby' ? 'system_sleep' : act === 'inhibit' ? 'inhibit_shutdown' : act === 'allow' ? 'allow_shutdown' : 'idle_status';
-      const rpcRes = await callNotebookApi('/mcp/agents', 'POST', {
+      const rpcRes = await callNotebookMcpAgents({
         jsonrpc: '2.0',
         id: Date.now(),
         method: 'tools/call',
@@ -236,7 +247,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       mappedArgs.cwd = args.workspace;
     }
 
-    const rpcRes = await callNotebookApi('/mcp/agents', 'POST', {
+    const rpcRes = await callNotebookMcpAgents({
       jsonrpc: '2.0',
       id: Date.now(),
       method: 'tools/call',
