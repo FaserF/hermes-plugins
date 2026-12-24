@@ -1,10 +1,12 @@
 # RongYuan `RY5088` (`AT32F405`) USB HID Protocol Specification
 
+
 This document specifies the complete wire protocol reverse-engineered from **GAMAKAY Driver v4** (`3.2.16`) and `ry_upgrade.exe` (`v1.29` / `V506`) for the **GamaKay TK75 HE V2 (ISO)**.
 
 ---
 
 ## 1. Hardware & USB Enumeration
+
 
 | Field | Value | Notes |
 | :--- | :--- | :--- |
@@ -22,22 +24,30 @@ This document specifies the complete wire protocol reverse-engineered from **GAM
 
 ## 2. Framing, Transport & Checksums
 
+
 All commands are transmitted as **64-byte HID Feature Reports** (`Report ID = 0x00`).
 On Windows (`hidapi`), `send_feature_report` and `get_feature_report` take a **65-byte** slice where `buf[0] = 0x00` (Report ID) and `buf[1..65]` is the 64-byte `pkt[0..64]`.
 
 ### Checksum Modes (`ChecksumKind`)
+
 1. **`Bit7` (Default for almost all commands):**
+
    ```text
    pkt[7] = 0xFF - (sum(pkt[0..7]) & 0xFF)
    ```
+
 2. **`Bit8` (Used ONLY for `0x07` `SET_LEDPARAM` and `0x08` `SET_SLEDPARAM`):**
+
    ```text
    pkt[8] = 0xFF - (sum(pkt[0..8]) & 0xFF)
    ```
+
 3. **`None` (Used for raw bootloader firmware data chunks):**
+
    No checksum byte modified.
 
 ### Request / Response Timing
+
 - **Standard Configuration Read (`commonMsg`):**
   1. `send_feature_report([0x00, pkt[0..64]])`
   2. Wait `10 ms`
@@ -46,11 +56,13 @@ On Windows (`hidapi`), `send_feature_report` and `get_feature_report` take a **6
   1. `send_feature_report([0x00, pkt[0..64]])`
   2. Wait `100 ms` (`vendorSleep`) after the final page so MCU Flash write completes cleanly.
 - **Zero-Wait RAM Streaming (`Opcode 0x0F` RGB Sync & `Opcode 0x28` Clock):**
+
   Sent with `0 ms` inter-packet sleep directly into MCU SRAM (**zero Flash wear**).
 
 ---
 
 ## 3. Complete Opcode Table (`29ac6b74.js`)
+
 
 | Opcode (Hex) | Dec | Name | Checksum | Direction & Payload Summary |
 | :--- | :--- | :--- | :--- | :--- |
@@ -88,10 +100,13 @@ On Windows (`hidapi`), `send_feature_report` and `get_feature_report` take a **6
 
 ## 4. Hall-Effect Multi-Magnetism Subcommands (`0x65` / `0xE5`)
 
+
 Travel precision multiplier `M`:
+
 - `usb_ver < 0x0300 (768)`: `M = 10` (`0.1 mm` units)
 - `0x0300 <= usb_ver < 0x0500 (1280)`: `M = 100` (`0.01 mm` units)
 - `usb_ver >= 0x0500 (1280)`: `M = 200` (`0.005 mm` units — used on `V500`–`V506` / `v1.29`!)
+
 
 | Subcmd (`pkt[1]`) | Format | Description |
 | :--- | :--- | :--- |
@@ -114,13 +129,21 @@ Travel precision multiplier `M`:
 
 ## 5. USB HID Bootloader Protocol (`0x08000000–0x08004FFF`)
 
+
 - **Enter USB Bootloader (from Normal Mode):**
+
   `pkt = [0x7F, 0x55, 0xAA, 0x55, 0xAA, 0x00, 0x00, 0x82, 0...]` (`Bit7` checksum `0x82`).
+
 - **Start Download (`checkIsCanStartUpgrade`):**
+
   `pkt[0]=0xBA, pkt[1]=0xC0, pkt[2..4]=chunk_count_u16_le, pkt[4..8]=payload_len_u32_le` (`Bit7` checksum).
   Payload starts at firmware image offset `0x5000` (`20480` bytes), preserving the 20 KB bootloader in `0x08000000–0x08004FFF`.
+
 - **Stream Payload:**
+
   64-byte raw chunks with `ChecksumKind::None`, `10 ms` pacing.
+
 - **Verify & Commit (`checkUpgradeIsSuccess`):**
+
   `pkt[0]=0xBA, pkt[1]=0xC2, pkt[2..4]=chunk_count_u16_le, pkt[4..8]=byte_sum_u32_le, pkt[8..12]=payload_len_u32_le`.
   Bootloader replies with `reply[4] == 0x55` on success and reboots into the new application at `0x08005000`.

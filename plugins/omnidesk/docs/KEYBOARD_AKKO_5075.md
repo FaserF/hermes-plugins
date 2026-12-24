@@ -1,10 +1,12 @@
 # Hardware, Wireless & Protocol Architecture: Akko 5075B Plus (ISO-DE)
 
+
 Technical reverse-engineering and integration reference for the **Akko 5075B Plus** mechanical keyboard (`ISO-DE` layout, 75% + Rotary Knob + Side Lightbars) in **OmniDesk**.
 
 ---
 
 ## 1. Physical Hardware & Identification
+
 
 | Parameter | Specification | Notes |
 | :--- | :--- | :--- |
@@ -18,6 +20,7 @@ Technical reverse-engineering and integration reference for the **Akko 5075B Plu
 ---
 
 ## 2. Bus Enumeration Profiles (USB, 2.4 GHz Dongle & Bluetooth LE)
+
 
 Verified via live hardware interrogation on a Windows 11 workstation:
 
@@ -49,13 +52,16 @@ flowchart TD
     BLE <-->|WinRT GATT Services| OmniDesk
 ```
 
+
 ### Enumeration Details:
+
 
 1. **2.4 GHz Wireless USB Receiver (`0x3151:0x4011`):**
    - **Bus Descriptor:** `Akko 2.4G Wireless Keyboard` (`REV_0502`)
    - `MI_00`: Boot Keyboard (`Usage Page 0x0001, Usage 0x0006`)
    - `MI_01`: Consumer Audio (`0x000C:0x0001`), System Control (`0x0001:0x0080`), NKRO (`0x0001:0x0006`), Mouse (`0x0001:0x0002`), Vendor Events (`0xFFFF:0x0001`)
    - `MI_02`: Vendor Configuration & Real-Time RAM RGB (`Usage Page 0xFFFF, Usage 0x0002`, 64-byte Feature Reports)
+
 
 2. **Bluetooth Low Energy 5.0 (`F4:EE:25:F4:8A:BC`):**
    - **Advertising Name:** `5075BP-EU-1` (Profile 1, European ISO layout)
@@ -67,17 +73,21 @@ flowchart TD
      - `0x1812` (HID-over-GATT)
      - `0xFFF0` (RongYuan Vendor OTA & Configuration Service)
 
+
 ---
 
 ## 3. QMK Firmware Analysis (PR #26395) & Why Flashing Violates Requirements
+
 
 The user requested:
 > *"wenn möglich und sinnvoll eine custom firmware (QMK) flashen und genereieren, für Akko gibts aufjedenfall einen fertigen PR von einem anderen usw... KEIN Feature verlust, alles von der originalen firmware muss noch gehen, inkl. Bluetooth, dongle, volume usw. Auch LEDs! Beachte ich kann die tastaturen nicht aufschrauben, also nicht kaputt machen."*
 
 ### Exhaustive Evaluation of QMK PR #26395:
+
 We inspected upstream PR [`qmk/qmk_firmware#26395`](https://github.com/qmk/qmk_firmware/pull/26395) titled `"[Keyboard] Add Akko 5075B Plus"` submitted by `rijojohn85`:
 
 1. **Explicit Wireless Incompatibility:**
+
    The author of PR #26395 states verbatim in the pull request description:
    > *"Bluetooth and 2.4GHz are deliberately out of scope — they are driven by a separate radio module behind a proprietary stack, so only wired USB is supported."*
    **Conclusion:** Flashing this QMK firmware immediately destroys all Bluetooth and 2.4 GHz dongle connectivity, directly violating the **"KEIN Feature Verlust"** requirement.
@@ -87,24 +97,32 @@ We inspected upstream PR [`qmk/qmk_firmware#26395`](https://github.com/qmk/qmk_f
    - The physical board connected to the system enumerates under USB Vendor ID **`0x3151` (RongYuan / Yichip)** and exposes RongYuan `0xFFFF:0x0002` feature report descriptors with `REV_0502`.
    - Flashing a WB32 binary onto a RongYuan/Yichip board would overwrite the bootloader or vector table. Because the keyboard **cannot be opened with a screwdriver**, there is no access to physical BOOT0 test pads or SWD pins (`SWCLK`/`SWDIO`) for hardware recovery. Flashing community WB32 QMK would permanently brick the device.
 
+
 3. **The Clean Solution — Native OmniDesk Driver:**
+
    Because the Akko 5075B Plus runs on the RongYuan platform, it already speaks the **exact same 64-byte HID Feature Report protocol** as the GamaKay TK75 HE V2:
+
    - Full 60 FPS RAM RGB streaming (`Opcode 0x0F`)
    - Onboard lighting presets (`Opcode 0x07` Main RGB, `Opcode 0x08` Side Lightbar)
    - Profile management (`Opcode 0x04`) and Polling rate (`Opcode 0x03`)
    - Rotary volume encoder handled natively over USB/BLE Consumer Control
    - Zero feature loss: 100% Bluetooth, 2.4 GHz dongle, and wired USB operation preserved.
 
+
 ---
 
 ## 4. Key Matrix & Lighting Geometry (ISO-DE 75%)
 
+
 The Akko 5075B Plus features:
+
 - **82 mechanical switch keys** (ISO-DE layout with vertical 2-row Enter key, `< > \|` next to left Shift)
 - **1 rotary encoder push-button** (Volume Up / Down / Mute)
 - **16 side-chassis ARGB LEDs** (8 Left, 8 Right) providing ambient desk glow
 
+
 ### Matrix Mapping Comparison:
+
 
 | Key | Physical Coordinates | Matrix Slot | Notes |
 | :--- | :--- | :--- | :--- |
@@ -119,6 +137,7 @@ The Akko 5075B Plus features:
 ---
 
 ## 5. Home Assistant Integration Map
+
 
 Registered under parent device **`gaming_pc_fabian`** via MQTT Auto-Discovery:
 
