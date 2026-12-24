@@ -45,6 +45,43 @@ export const SESSION_SECRET =
   process.env.HUB_SESSION_SECRET ||
   (BOT_TOKEN ? crypto.createHash("sha256").update(`hub:${BOT_TOKEN}`).digest() : crypto.randomBytes(32));
 
+// Auth feature flags & dual OIDC providers (Telegram OIDC + Home Assistant OIDC)
+export const AUTH_TELEGRAM_LEGACY_WIDGET_ENABLED = ["1", "true", "yes", "on"].includes(
+  String(process.env.AUTH_TELEGRAM_LEGACY_WIDGET_ENABLED || "false").trim().toLowerCase()
+);
+export const AUTH_TELEGRAM_OIDC_ENABLED = ["1", "true", "yes", "on"].includes(
+  String(process.env.AUTH_TELEGRAM_OIDC_ENABLED || "false").trim().toLowerCase()
+);
+export const AUTH_TELEGRAM_AUTO_SSO = ["1", "true", "yes", "on"].includes(
+  String(process.env.AUTH_TELEGRAM_AUTO_SSO || "true").trim().toLowerCase()
+);
+export const TELEGRAM_OIDC_ISSUER_URL = (
+  process.env.TELEGRAM_OIDC_ISSUER_URL || "https://oauth.telegram.org"
+).replace(/\/+$/, "");
+export const TELEGRAM_OIDC_CLIENT_ID = (process.env.TELEGRAM_OIDC_CLIENT_ID || "").trim();
+export const TELEGRAM_OIDC_CLIENT_SECRET = (process.env.TELEGRAM_OIDC_CLIENT_SECRET || "").trim();
+export const TELEGRAM_OIDC_SCOPES = (process.env.TELEGRAM_OIDC_SCOPES || "openid profile").trim();
+export const TELEGRAM_OIDC_PROVIDER_NAME = (
+  process.env.TELEGRAM_OIDC_PROVIDER_NAME || "Telegram SSO"
+).trim();
+
+export const OIDC_ENABLED = ["1", "true", "yes", "on"].includes(
+  String(process.env.OIDC_ENABLED || "false").trim().toLowerCase()
+);
+export const OIDC_ISSUER_URL = (process.env.OIDC_ISSUER_URL || "").replace(/\/+$/, "");
+export const OIDC_CLIENT_ID = (process.env.OIDC_CLIENT_ID || "").trim();
+export const OIDC_CLIENT_SECRET = (process.env.OIDC_CLIENT_SECRET || "").trim();
+export const OIDC_SCOPES = (process.env.OIDC_SCOPES || "openid profile email groups").trim();
+export const OIDC_PROVIDER_NAME = (process.env.OIDC_PROVIDER_NAME || "Home Assistant SSO").trim();
+export const OIDC_ALLOWED_EMAILS = (process.env.OIDC_ALLOWED_EMAILS || "")
+  .split(",")
+  .map((s) => s.trim().toLowerCase())
+  .filter(Boolean);
+export const OIDC_ALLOWED_GROUPS = (process.env.OIDC_ALLOWED_GROUPS || "owner,admin")
+  .split(",")
+  .map((s) => s.trim().toLowerCase())
+  .filter(Boolean);
+
 export const PUBLIC_WHITELIST = [
   "faserf",
   "muenchnerfurs",

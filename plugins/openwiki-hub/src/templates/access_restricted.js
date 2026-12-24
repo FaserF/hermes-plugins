@@ -1,9 +1,9 @@
 export function getAccessRestrictedHtml(owner, name, reqHost = "") {
   return `<!doctype html>
-<html lang="en" data-faserf-theme="dark" data-faserf-theme="dark" data-faserf-eco="app">
+<html lang="en" data-faserf-theme="dark" data-faserf-eco="app">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Access Restricted · AetherCode Wiki</title>
   <link rel="stylesheet" href="/assets/faserf-tokens.css" />
   <link rel="stylesheet" href="/assets/faserf-themes.css" />
@@ -23,27 +23,34 @@ export function getAccessRestrictedHtml(owner, name, reqHost = "") {
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      background: radial-gradient(circle at 50% 15%, #172554 0%, var(--surface-1) 60%, var(--surface-1) 100%);
+      font-family: var(--faserf-font-sans, 'Plus Jakarta Sans', -apple-system, sans-serif);
+      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.16) 0%, var(--surface-1) 55%, var(--surface-1) 100%);
       color: var(--text-primary);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 20px;
+      padding:
+        calc(16px + env(safe-area-inset-top, 0px))
+        calc(16px + env(safe-area-inset-right, 0px))
+        calc(16px + env(safe-area-inset-bottom, 0px))
+        calc(16px + env(safe-area-inset-left, 0px));
     }
     .card {
-      max-width: 600px;
+      max-width: 480px;
       width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 44px 36px;
-      box-shadow: 0 25px 60px -15px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.03);
+      background: var(--faserf-surface, var(--surface-2));
+      border: 1px solid var(--faserf-border, var(--border-subtle));
+      border-radius: var(--faserf-radius-xl, 24px);
+      padding: 28px 20px;
+      box-shadow: 0 25px 60px -15px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.03);
       text-align: center;
       position: relative;
       overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .card { padding: 36px 32px; }
     }
     .card::before {
       content: "";
@@ -106,34 +113,40 @@ export function getAccessRestrictedHtml(owner, name, reqHost = "") {
       gap: 12px;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
-      color: white;
+      background: var(--faserf-accent, #38bdf8);
+      color: var(--faserf-on-accent, #020617);
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
-      padding: 14px 28px;
+      font-size: 14px;
+      min-height: 48px;
+      padding: 12px 20px;
       border-radius: 14px;
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
     }
     .btn-primary:hover {
-      opacity: 0.95;
+      background: var(--faserf-accent-hover, #0ea5e9);
       transform: translateY(-1px);
-      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+    }
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--faserf-accent, #38bdf8);
+      outline-offset: 2px;
     }
     .btn-secondary {
-      background: var(--surface-3);
-      color: var(--text-primary);
+      background: var(--faserf-surface-2, var(--surface-3));
+      color: var(--faserf-text, var(--text-primary));
       text-decoration: none;
       font-weight: 600;
       font-size: 14px;
-      padding: 12px 28px;
+      min-height: 48px;
+      padding: 12px 20px;
       border-radius: 14px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--faserf-border-strong, var(--border-subtle));
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
@@ -193,9 +206,12 @@ export function getAccessRestrictedHtml(owner, name, reqHost = "") {
     <p>The repository <span class="repo-pill">${owner}/${name}</span> requires authentication to map and view architecture wikis.</p>
     
     <div class="btn-group">
-      <a href="/api/auth/telegram/native?redirect=${encodeURIComponent((reqHost ? `https://${reqHost}` : '') + `/github.com/${owner}/${name}`)}" class="btn-primary">
-        <span>Authenticate with Telegram via Jarvis Hub</span>
+      <a href="/api/auth/oidc/telegram/login?redirect=${encodeURIComponent((reqHost ? `https://${reqHost}` : '') + `/github.com/${owner}/${name}`)}" class="btn-primary">
+        <span>Continue with Telegram SSO</span>
         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+      <a href="/api/auth/oidc/ha/login?redirect=${encodeURIComponent((reqHost ? `https://${reqHost}` : '') + `/github.com/${owner}/${name}`)}" class="btn-secondary">
+        <span>Continue with Home Assistant SSO</span>
       </a>
       <a href="/" class="btn-secondary">
         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>

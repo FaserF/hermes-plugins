@@ -1,10 +1,19 @@
 import crypto from "node:crypto";
 import {
   ALLOWED_USER_ID,
+  AUTH_TELEGRAM_LEGACY_WIDGET_ENABLED,
   BOT_USERNAME,
   COOKIE_NAME,
+  HUB_PUBLIC_URL,
   SESSION_SECRET,
 } from "./config.js";
+import {
+  buildAuthorizeUrl,
+  exchangeCodeForClaims,
+  getOidcPublicConfig,
+  resolveAuthorizedUserId,
+  resolveRequestOrigin,
+} from "./oidc.js";
 import {
   authenticateRequest,
   hasCachedUser,
@@ -66,8 +75,71 @@ export async function handleAuthRoutes(req, res, urlObj, pathname) {
     }
   }
 
-  // 2c. Telegram Login Callback
+  // 2b-3. Dual OIDC configuration & flows (/api/auth/oidc/{telegram|ha}/{login|callback})
+  if (pathname === "/api/auth/oidc/config") {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(
+      JSON.stringify({
+        ...getOidcPublicConfig(),
+        telegram_legacy_widget_enabled: AUTH_TELEGRAM_LEGACY_WIDGET_ENABLED,
+      })
+    );
+    return true;
+  }
+
+  const oidcMatch = pathname.match(/^\/api\/auth\/oidc\/(telegram|ha)\/(login|callback)$/);
+  if (oidcMatch) {
+    const [, providerId, action] = oidcMatch;
+    const origin = resolveRequestOrigin(req, HUB_PUBLIC_URL);
+    const callbackUri = `${origin}/api/auth/oidc/${providerId}/callback`;
+    if (action === "login") {
+      try {
+        const authUrl = await buildAuthorizeUrl(providerId, callbackUri);
+        res.writeHead(302, { Location: authUrl });
+        res.end();
+      } catch (err) {
+        res.writeHead(502, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return true;
+    }
+    await syncUsersFromHermes();
+    const oidcError = urlObj.searchParams.get("error");
+    const code = urlObj.searchParams.get("code");
+    const state = urlObj.searchParams.get("state");
+    if (oidcError || !code || !state) {
+      res.writeHead(302, { Location: "/?choose=1&oidc_error=cancelled" });
+      res.end();
+      return true;
+    }
+    try {
+      const claims = await exchangeCodeForClaims(providerId, code, state);
+      const uid = resolveAuthorizedUserId(providerId, claims);
+      if (!uid) {
+        res.writeHead(302, { Location: "/?choose=1&oidc_error=unauthorized" });
+        res.end();
+        return true;
+      }
+      const sessionCookie = makeSessionToken(uid);
+      res.writeHead(302, {
+        "Set-Cookie": `${COOKIE_NAME}=${sessionCookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${30 * 86400}`,
+        Location: "/",
+      });
+      res.end();
+    } catch {
+      res.writeHead(302, { Location: "/?choose=1&oidc_error=verification_failed" });
+      res.end();
+    }
+    return true;
+  }
+
+  // 2c. Legacy Telegram Login Widget Callback (gated by feature flag)
   if (pathname === "/api/auth/telegram") {
+    if (!AUTH_TELEGRAM_LEGACY_WIDGET_ENABLED) {
+      res.writeHead(403, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: "Legacy Telegram widget login is disabled" }));
+      return true;
+    }
     await syncUsersFromHermes();
     const queryData = Object.fromEntries(urlObj.searchParams.entries());
     let uid = verifyTelegramLoginWidget(queryData);
@@ -104,7 +176,7 @@ export async function handleAuthRoutes(req, res, urlObj, pathname) {
   if (pathname === "/api/auth/logout") {
     res.writeHead(302, {
       "Set-Cookie": `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`,
-      Location: "/",
+      Location: "/?logout=1",
     });
     res.end();
     return true;

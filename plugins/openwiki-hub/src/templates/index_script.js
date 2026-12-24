@@ -33,29 +33,72 @@ export const INDEX_SCRIPT = `    function navigateRepo() {
     }
 
     let currentBotUsername = "";
+    let cachedOidcConfig = null;
 
-    window.openLoginModal = function() {
+    async function fetchOidcConfig() {
+      if (cachedOidcConfig) return cachedOidcConfig;
+      try {
+        const res = await fetch("/api/auth/oidc/config");
+        if (res.ok) cachedOidcConfig = await res.json();
+      } catch {}
+      return cachedOidcConfig || { oidc_providers: [], telegram_legacy_widget_enabled: false };
+    }
+
+    window.openLoginModal = async function() {
       const modal = document.getElementById("loginModal");
       if (modal) modal.classList.add("open");
+      const cfg = await fetchOidcConfig();
+      const container = document.getElementById("telegramWidgetWrap");
+      if (container) {
+        container.innerHTML = "";
+        const providers = Array.isArray(cfg.oidc_providers) ? cfg.oidc_providers : [];
+        for (const p of providers) {
+          const btn = document.createElement("a");
+          btn.href = p.login_path;
+          btn.textContent = p.name || p.id;
+          btn.style.cssText = "display:block;width:100%;padding:12px 16px;margin-bottom:8px;border-radius:10px;text-align:center;font-weight:700;text-decoration:none;background:" + (p.id === "telegram" ? "#229ED9" : "#334155") + ";color:#fff;";
+          container.appendChild(btn);
+        }
+        if (cfg.telegram_legacy_widget_enabled && currentBotUsername) {
+          const script = document.createElement("script");
+          script.src = "https://telegram.org/js/telegram-widget.js?22";
+          script.setAttribute("data-telegram-login", currentBotUsername);
+          script.setAttribute("data-size", "large");
+          script.setAttribute("data-radius", "10");
+          script.setAttribute("data-auth-url", "/api/auth/telegram");
+          script.setAttribute("data-request-access", "write");
+          script.async = true;
+          container.appendChild(script);
+        }
+      }
       const directBtn = document.getElementById("jarvisHubDirectLogin");
       if (directBtn) {
         const returnUrl = encodeURIComponent(window.location.href);
         const hubBase = (window.__OPENWIKI_HUB_URL__ || window.location.origin).replace(/\/+$/, "");
-        directBtn.href = hubBase + "/api/auth/telegram/native?redirect=" + returnUrl;
-      }
-      const container = document.getElementById("telegramWidgetWrap");
-      if (container && !container.hasChildNodes()) {
-        const script = document.createElement("script");
-        script.src = "https://telegram.org/js/telegram-widget.js?22";
-        script.setAttribute("data-telegram-login", currentBotUsername);
-        script.setAttribute("data-size", "large");
-        script.setAttribute("data-radius", "10");
-        script.setAttribute("data-auth-url", "/api/auth/telegram");
-        script.setAttribute("data-request-access", "write");
-        script.async = true;
-        container.appendChild(script);
+        directBtn.href = hubBase + "/api/auth/oidc/telegram/login?redirect=" + returnUrl;
+        if (Array.isArray(cfg.oidc_providers) && cfg.oidc_providers.length > 0) {
+          directBtn.style.display = "none";
+        }
       }
     };
+
+    (async function maybeAutoTelegramSso() {
+      const params = new URLSearchParams(window.location.search);
+      const skip = params.has("logout") || params.has("choose") || params.has("oidc_error") || params.has("token") || sessionStorage.getItem("tg_auto_sso_attempted") === "1";
+      if (skip) return;
+      try {
+        const meRes = await fetch("/api/auth/me");
+        if (meRes.ok) {
+          const me = await meRes.json();
+          if (me && me.authenticated) return;
+        }
+        const cfg = await fetchOidcConfig();
+        if (cfg && cfg.telegram_auto_sso && cfg.telegram_oidc_enabled) {
+          sessionStorage.setItem("tg_auto_sso_attempted", "1");
+          window.location.href = "/api/auth/oidc/telegram/login";
+        }
+      } catch {}
+    })();
 
     window.closeLoginModal = function() {
       const modal = document.getElementById("loginModal");
