@@ -1,12 +1,10 @@
 # Hardware Architecture & Pinout Analysis: GamaKay TK75 HE V2 ISO (`AT32F405 8KMKB`)
 
-
 Reverse-engineered from the decrypted `TK75HEV2_ISO_keyboard_1.29.zip` (`resources/x1` -> `138,448` bytes) and `ry_upgrade.exe` (`RongYuan RY5088` platform).
 
 ---
 
 ## 1. Microcontroller & Silicon Overview
-
 
 - **Main MCU:** **Artery Tek `AT32F405` Series** (ARM Cortex-M4F @ up to **216 MHz**, DSP + single-precision FPU, `256 KiB` Internal Flash, `96 KiB + 6 KiB` SRAM).
 - **Why `AT32F405` (and why stock Upstream QMK `master` does not compile out-of-the-box):**
@@ -14,11 +12,9 @@ Reverse-engineered from the decrypted `TK75HEV2_ISO_keyboard_1.29.zip` (`resourc
   - This enables **true 8000 Hz (`125 µs` USB 2.0 microframe)** polling (`bInterval = 1` HS microframe) without external ULPI transceiver chips.
   - Note: `"https://qmk.top/"` is RongYuan's proprietary WebHID configurator that speaks the 64-byte `RY5088` vendor protocol (`0xFFFF:0x0002`), **not** open-source QMK/VIA (`0xFF60:0x61`).
 
-
 ---
 
 ## 2. Internal Flash Memory Map & Bootloader Safety Boundary
-
 
 | Flash Address Range | File Offset | Size | Region & Purpose |
 | :--- | :--- | :--- | :--- |
@@ -42,7 +38,6 @@ Stripping `[1..203]` and `[len-203..len-1]` and running standard Raw Deflate (`R
 
 ## 3. Mapped `AT32F405` Peripheral Subsystems
 
-
 Literal-pool and register-offset analysis across `0x08005200..0x08021CD0` maps every hardware subsystem of the TK75 HE V2 ISO:
 
 | Peripheral Base | Register Offsets Seen | Subsystem Function on TK75 HE V2 |
@@ -58,7 +53,6 @@ Literal-pool and register-offset analysis across `0x08005200..0x08021CD0` maps e
 ---
 
 ## 4. Brick-Proof Bootloader Recovery Guarantee
-
 
 1. **Software Entry (Normal):** Sending Feature Report `0xBA` (or pressing `KC_BOOT` in `tk75hev2-open`) writes the IAP request value to `ERTC` backup domain and triggers `SCB->AIRCR = VECTKEY | SYSRESETREQ`. The `0x08000000` bootloader enumerates as `VID 0x3151, PID 0x502A` (`"USB KEYBOARD BOOT"`).
 2. **Automatic Header Fail-Safe:** During USB IAP upgrades, the bootloader erases `0x08005000` **first** and writes the `"AT32F405 8KMKB  "` tag header (`0x08005000`) **last** (or invalidates it if interrupted). If power is lost mid-update, `[0x08005000] != "AT32F405 8KMKB  "`, so the MCU stays permanently in USB HID IAP Bootloader mode (`0x3151:0x502A`) on next plug-in and can always be reflashed over USB with stock `1.29` or `tk75hev2-open`.

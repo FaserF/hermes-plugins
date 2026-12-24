@@ -1,12 +1,10 @@
 # Hardware, Firmware & Protocol Architecture: CM Storm QuickFire Rapid-i (ISO-DE)
 
-
 Technical reverse-engineering and integration reference for the **Cooler Master CM Storm QuickFire Rapid-i** mechanical keyboard (`ISO-DE` layout, 88-Key Tenkeyless) in **OmniDesk**.
 
 ---
 
 ## 1. Physical Hardware & Identification
-
 
 | Parameter | Specification | Notes |
 | :--- | :--- | :--- |
@@ -22,7 +20,6 @@ Technical reverse-engineering and integration reference for the **Cooler Master 
 ---
 
 ## 2. USB Descriptor & HID Interface Hierarchy
-
 
 Verified via live hardware interrogation on a Windows 11 workstation:
 
@@ -52,7 +49,6 @@ flowchart TD
     MI2 --> Host
 ```
 
-
 ### HID Interface Breakdown:
 
 1. **`MI_00` (`Usage Page 0x0001, Usage 0x0006`):**
@@ -64,11 +60,9 @@ flowchart TD
    - `Usage Page 0x000C, Usage 0x0001`: Consumer Control (Volume Mute, Volume Up, Volume Down, Play/Pause, Next, Previous track via `Fn + Nav` cluster).
    - `Usage Page 0x0001, Usage 0x0080`: System Control (Sleep / Power keys).
 
-
 ---
 
 ## 3. Reverse-Engineering & Custom Firmware Safety Assessment
-
 
 The user requested:
 > *"davor bitte wenn möglich und sinnvoll eine custom firmware (QMK) flashen und genereieren... Solange testen und flashen bis wir damit flexibel 100% sauber und gut OmniDesk supporten können, KEIN Feature verlust, alles von der originalen firmware muss noch gehen... Beachte ich kann die tastaturen nicht aufschrauben, also nicht kaputt machen und sauber vorbereiten und testen."*
@@ -80,7 +74,6 @@ In 2014, Jeroen Domburg (Sprite_tm) analyzed the QuickFire Rapid-i update mechan
 1. **Firmware Update Transport:** The official Cooler Master updater sends firmware data chunks to **USB Endpoint 3**.
 2. **Data Mangling:** Packets 10 through 100 require a 52-byte XOR key and byte-transposition table.
 3. **Firmware Re-purposing:** Sprite discovered an unused USB packet handler inside the stock binary and modified it to accept raw LED brightness frames from a PC host.
-
 
 ### Why Flashing a Custom Binary is Strictly NOT Recommended:
 
@@ -95,7 +88,6 @@ In 2014, Jeroen Domburg (Sprite_tm) analyzed the QuickFire Rapid-i update mechan
 3. **No QMK Port Exists:**
    - Upstream QMK does not support the Holtek HT32F1755 QuickFire Rapid-i. (Community projects like `frosty_flake` only replace the daughterboard on the older non-backlit *QuickFire Rapid*, which uses a different pinout and no LEDs).
 
-
 ### The Clean Solution — Native OmniDesk Integration:
 
 Instead of risky firmware modifications, OmniDesk interacts cleanly with the stock `REV_0122` firmware:
@@ -105,11 +97,9 @@ Instead of risky firmware modifications, OmniDesk interacts cleanly with the sto
 - Preserves all factory ActivLite reactive modes (`Fn + F5..F8`) and hardware profile storage (`Fn + F9..F12`).
 - Exposes full Home Assistant telemetry linked to the host PC (`via_device: gaming_pc_fabian`).
 
-
 ---
 
 ## 4. Home Assistant Integration Map
-
 
 Registered under parent device **`gaming_pc_fabian`** via MQTT Auto-Discovery:
 

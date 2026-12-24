@@ -1,12 +1,10 @@
 # RongYuan `RY5088` (`AT32F405`) USB HID Protocol Specification
 
-
 This document specifies the complete wire protocol reverse-engineered from **GAMAKAY Driver v4** (`3.2.16`) and `ry_upgrade.exe` (`v1.29` / `V506`) for the **GamaKay TK75 HE V2 (ISO)**.
 
 ---
 
 ## 1. Hardware & USB Enumeration
-
 
 | Field | Value | Notes |
 | :--- | :--- | :--- |
@@ -23,7 +21,6 @@ This document specifies the complete wire protocol reverse-engineered from **GAM
 ---
 
 ## 2. Framing, Transport & Checksums
-
 
 All commands are transmitted as **64-byte HID Feature Reports** (`Report ID = 0x00`).
 On Windows (`hidapi`), `send_feature_report` and `get_feature_report` take a **65-byte** slice where `buf[0] = 0x00` (Report ID) and `buf[1..65]` is the 64-byte `pkt[0..64]`.
@@ -63,7 +60,6 @@ On Windows (`hidapi`), `send_feature_report` and `get_feature_report` take a **6
 
 ## 3. Complete Opcode Table (`29ac6b74.js`)
 
-
 | Opcode (Hex) | Dec | Name | Checksum | Direction & Payload Summary |
 | :--- | :--- | :--- | :--- | :--- |
 | `0x01` | `1` | `SET_RESET` | `Bit7` | Factory reset active profile (`2000 ms` settle time) |
@@ -100,13 +96,11 @@ On Windows (`hidapi`), `send_feature_report` and `get_feature_report` take a **6
 
 ## 4. Hall-Effect Multi-Magnetism Subcommands (`0x65` / `0xE5`)
 
-
 Travel precision multiplier `M`:
 
 - `usb_ver < 0x0300 (768)`: `M = 10` (`0.1 mm` units)
 - `0x0300 <= usb_ver < 0x0500 (1280)`: `M = 100` (`0.01 mm` units)
 - `usb_ver >= 0x0500 (1280)`: `M = 200` (`0.005 mm` units — used on `V500`–`V506` / `v1.29`!)
-
 
 | Subcmd (`pkt[1]`) | Format | Description |
 | :--- | :--- | :--- |
@@ -128,7 +122,6 @@ Travel precision multiplier `M`:
 ---
 
 ## 5. USB HID Bootloader Protocol (`0x08000000–0x08004FFF`)
-
 
 - **Enter USB Bootloader (from Normal Mode):**
 
