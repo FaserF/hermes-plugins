@@ -174,7 +174,9 @@ class PgVectorMemoryProvider(MemoryProvider):
                 logger.debug("rag_pgvector hybrid search skipped: %s", exc)
 
         items = items or [line.lstrip("- ") for line in (*pref_lines, *ep_lines, *graph_lines)]
-        block, count = format_recall_context_block(pref_lines=pref_lines, ep_lines=ep_lines, graph_lines=graph_lines, chunk_lines=chunk_lines)
+        block, count = format_recall_context_block(
+            pref_lines=pref_lines, ep_lines=ep_lines, graph_lines=graph_lines, chunk_lines=chunk_lines
+        )
         return block, count, items
 
     def queue_prefetch(self, query: str, *, session_id: str = "") -> None:
@@ -214,14 +216,37 @@ class PgVectorMemoryProvider(MemoryProvider):
         self._last_recall_count, self._last_recall_items = 0, []
         return format_folded_recall_html(count, items, trace_folding=trace_folding)
 
-    def _upsert(self, content: str, category: str = "general", key: str | None = None, confidence: float = 0.95, source: str = "hermes_turn") -> dict[str, Any]:
+    def _upsert(
+        self,
+        content: str,
+        category: str = "general",
+        key: str | None = None,
+        confidence: float = 0.95,
+        source: str = "hermes_turn",
+    ) -> dict[str, Any]:
         conn = get_sync_pg_conn(self._pg_conn_factory)
         try:
-            return upsert_preference_and_vector(conn, self._safe_embed, content=content, category=category, key=key, confidence=confidence, source=source)
+            return upsert_preference_and_vector(
+                conn,
+                self._safe_embed,
+                content=content,
+                category=category,
+                key=key,
+                confidence=confidence,
+                source=source,
+            )
         finally:
             close_if_unpooled(conn)
 
-    def sync_turn(self, user_content: str, assistant_content: str, *, session_id: str = "", messages: list[dict[str, Any]] | None = None, turn_author: dict[str, Any] | None = None) -> None:
+    def sync_turn(
+        self,
+        user_content: str,
+        assistant_content: str,
+        *,
+        session_id: str = "",
+        messages: list[dict[str, Any]] | None = None,
+        turn_author: dict[str, Any] | None = None,
+    ) -> None:
         u_clean = redact_text((user_content or "").strip())
         a_clean = redact_text((assistant_content or "").strip())
         if is_trivial_prompt(u_clean) or is_excluded_turn(u_clean):
@@ -229,17 +254,35 @@ class PgVectorMemoryProvider(MemoryProvider):
         sid = session_id or self._session_id or "default"
         if (_FACT_TRIGGER_RE.search(u_clean) or _CORRECTION_TRIGGER_RE.search(u_clean)) and 10 <= len(u_clean) <= 1200:
             is_corr = bool(_CORRECTION_TRIGGER_RE.search(u_clean))
-            self._upsert(u_clean, category="user_correction" if is_corr else "general", confidence=0.97 if is_corr else 0.94, source=f"auto_turn:{self._agent_id}:{sid}")
+            self._upsert(
+                u_clean,
+                category="user_correction" if is_corr else "general",
+                confidence=0.97 if is_corr else 0.94,
+                source=f"auto_turn:{self._agent_id}:{sid}",
+            )
         if len(u_clean) >= 15 and len(a_clean) >= 25:
             conn = get_sync_pg_conn(self._pg_conn_factory)
             try:
-                insert_episodic_turn(conn, self._safe_embed, agent_id=self._agent_id, session_id=sid, agent_context=self._agent_context, user_text=u_clean, assistant_text=a_clean)
+                insert_episodic_turn(
+                    conn,
+                    self._safe_embed,
+                    agent_id=self._agent_id,
+                    session_id=sid,
+                    agent_context=self._agent_context,
+                    user_text=u_clean,
+                    assistant_text=a_clean,
+                )
             finally:
                 close_if_unpooled(conn)
 
     def on_memory_write(self, action: str, target: str, content: str) -> None:
         if action in ("add", "replace", "update") and content and content.strip():
-            self._upsert(content, category="user_profile" if target == "user" else "core_memory", confidence=0.98, source=f"builtin_{target}")
+            self._upsert(
+                content,
+                category="user_profile" if target == "user" else "core_memory",
+                confidence=0.98,
+                source=f"builtin_{target}",
+            )
 
     def on_delegation(self, task: str, result: str, *, child_session_id: str = "", **kwargs: Any) -> None:
         conn = get_sync_pg_conn(self._pg_conn_factory)
@@ -278,4 +321,13 @@ def register(ctx: Any) -> None:
     logger.info("pgvector plugin v2.1 registered (standalone_bubble=disabled)")
 
 
-__all__ = ["CompactionReport", "PgVectorMemoryProvider", "TieredEmbedderBridge", "compact_routine_logs", "format_folded_recall_html", "handle_telegram_callback", "handle_telegram_reaction", "register"]
+__all__ = [
+    "CompactionReport",
+    "PgVectorMemoryProvider",
+    "TieredEmbedderBridge",
+    "compact_routine_logs",
+    "format_folded_recall_html",
+    "handle_telegram_callback",
+    "handle_telegram_reaction",
+    "register",
+]

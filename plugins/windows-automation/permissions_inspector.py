@@ -104,7 +104,9 @@ class WindowsPermissionsInspector:
             "granted": not required,
             "telegram_approval_required": required,
             "platform": "windows",
-            "detail": "Manual Telegram approval required for remote control/wake" if required else "Session pre-approved",
+            "detail": "Manual Telegram approval required for remote control/wake"
+            if required
+            else "Session pre-approved",
         }
 
     def inspect(self) -> dict[str, Any]:

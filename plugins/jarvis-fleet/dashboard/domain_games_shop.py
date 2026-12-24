@@ -47,7 +47,9 @@ async def games_discover(
             {
                 "id": str(entry.get("id", "")),
                 "name": entry.get("name", ""),
-                "price_eur": round(final_price / 100.0, 2) if isinstance(final_price, (int, float)) and final_price > 0 else None,
+                "price_eur": round(final_price / 100.0, 2)
+                if isinstance(final_price, (int, float)) and final_price > 0
+                else None,
                 "discount_percent": int(entry.get("discount_percent") or 0),
                 "header_image": entry.get("header_image") or entry.get("large_capsule_image") or "",
             }

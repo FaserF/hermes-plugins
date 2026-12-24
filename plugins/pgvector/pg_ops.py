@@ -79,16 +79,13 @@ def query_falkor_entities(query: str, limit: int = 4) -> list[str]:
     except ImportError:
         return []
     tokens = [
-        t
-        for t in re.findall(r"[A-Za-z0-9\u00e4\u00f6\u00fc\u00c4\u00d6\u00dc\u00df_-]{3,}", query)
-        if len(t) >= 3
+        t for t in re.findall(r"[A-Za-z0-9\u00e4\u00f6\u00fc\u00c4\u00d6\u00dc\u00df_-]{3,}", query) if len(t) >= 3
     ][:4]
     if not tokens:
         return []
     try:
         cond = " OR ".join(
-            f"toLower(n.name) CONTAINS '{t.lower()}' "
-            f"OR toLower(coalesce(n.summary, n.rule, '')) CONTAINS '{t.lower()}'"
+            f"toLower(n.name) CONTAINS '{t.lower()}' OR toLower(coalesce(n.summary, n.rule, '')) CONTAINS '{t.lower()}'"
             for t in tokens
         )
         cypher = (
@@ -124,7 +121,14 @@ def insert_delegation_episode(conn: Any, *, child_session_id: str, task: str, re
             cur.execute(
                 "INSERT INTO episodic_logs (task_id, approach, outcome, human_feedback, lessons_learned, timestamp) "
                 "VALUES (%s, %s, %s, %s, %s, %s);",
-                (child_session_id or "delegation", t_clean, r_clean, "subagent_completed", f"Delegated: {t_clean}", time.time()),
+                (
+                    child_session_id or "delegation",
+                    t_clean,
+                    r_clean,
+                    "subagent_completed",
+                    f"Delegated: {t_clean}",
+                    time.time(),
+                ),
             )
         conn.commit()
         return True
@@ -180,7 +184,9 @@ def fetch_profile(conn: Any, category: str = "") -> dict[str, Any]:
             cur.execute(
                 "SELECT task_id, approach, outcome, timestamp FROM episodic_logs ORDER BY timestamp DESC LIMIT 10;"
             )
-            episodes = [{"task_id": r[0], "approach": r[1], "outcome": r[2], "timestamp": r[3]} for r in cur.fetchall() or []]
+            episodes = [
+                {"task_id": r[0], "approach": r[1], "outcome": r[2], "timestamp": r[3]} for r in cur.fetchall() or []
+            ]
         return {"preferences": prefs, "recent_episodes": episodes}
     except Exception as exc:
         logger.warning("pgvector_profile failed: %s", exc)

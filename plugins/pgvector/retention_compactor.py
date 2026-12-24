@@ -71,11 +71,11 @@ def is_protected_entry(entry: dict[str, Any]) -> bool:
 def _entry_bucket_key(entry: dict[str, Any]) -> str:
     """Group routine logs by category and calendar day for dense summary vectors."""
     meta = entry.get("metadata") or {}
-    category = str(
-        (meta.get("category") if isinstance(meta, dict) else None)
-        or entry.get("source_type")
-        or "routine"
-    ).strip().lower()
+    category = (
+        str((meta.get("category") if isinstance(meta, dict) else None) or entry.get("source_type") or "routine")
+        .strip()
+        .lower()
+    )
     created = entry.get("created_at")
     if isinstance(created, datetime):
         day = created.astimezone(UTC).strftime("%Y-%m-%d")

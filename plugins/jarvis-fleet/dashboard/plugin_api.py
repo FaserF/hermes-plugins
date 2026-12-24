@@ -87,10 +87,22 @@ async def overview() -> dict[str, Any]:
         },
         "architecture": [
             {"prio": "1", "layer": "Hermes Webapp", "scope": "Chat, Sessions, Cron, Skills, Config, Logs, OIDC"},
-            {"prio": "1.1", "layer": "FaserF/hermes-plugins", "scope": "Unified Webapp & Desktop plugins + plugin_api.py"},
-            {"prio": "2", "layer": "Hermes Desktop", "scope": "Multi-machine, device=\"user\", cua-driver, same plugins"},
+            {
+                "prio": "1.1",
+                "layer": "FaserF/hermes-plugins",
+                "scope": "Unified Webapp & Desktop plugins + plugin_api.py",
+            },
+            {"prio": "2", "layer": "Hermes Desktop", "scope": 'Multi-machine, device="user", cua-driver, same plugins'},
             {"prio": "3", "layer": "HA Android App", "scope": "Primary mobile dashboard & quick controls"},
-            {"prio": "4", "layer": "FaserF/ha-hermes-agent", "scope": "HA entities, automations, TV screensaver & panel"},
-            {"prio": "5", "layer": "FaserF/Jarvis", "scope": "Headless webhooks, media/RPC, Phone Link & domain scripts"},
+            {
+                "prio": "4",
+                "layer": "FaserF/ha-hermes-agent",
+                "scope": "HA entities, automations, TV screensaver & panel",
+            },
+            {
+                "prio": "5",
+                "layer": "FaserF/Jarvis",
+                "scope": "Headless webhooks, media/RPC, Phone Link & domain scripts",
+            },
         ],
     }

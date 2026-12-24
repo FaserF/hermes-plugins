@@ -72,7 +72,14 @@ def test_register_preserves_provider_and_hooks() -> None:
     assert "telegram_callback_query" in ctx.hooks
     assert "telegram_message_reaction" in ctx.hooks
     schemas = {s["name"] for s in ctx.provider.get_tool_schemas()}
-    assert {"pgvector_search", "pgvector_remember", "pgvector_forget", "pgvector_profile", "pgvector_dialectic", "pgvector_compact"} <= schemas
+    assert {
+        "pgvector_search",
+        "pgvector_remember",
+        "pgvector_forget",
+        "pgvector_profile",
+        "pgvector_dialectic",
+        "pgvector_compact",
+    } <= schemas
 
 
 async def test_embedder_bridge_and_pg19_hybrid_rrf() -> None:
@@ -135,11 +142,41 @@ async def test_preference_feedback_callbacks_and_reactions() -> None:
 async def test_retention_compaction_preserves_decisions_incidents_corrections() -> None:
     old_ts = datetime.now(tz=UTC) - timedelta(days=45)
     rows = [
-        {"chunk_id": "dec1", "source_type": "decision", "content": "Always use PG19", "metadata": {}, "created_at": old_ts},
-        {"chunk_id": "inc1", "source_type": "incident", "content": "OOM outage resolved", "metadata": {}, "created_at": old_ts},
-        {"chunk_id": "cor1", "source_type": "correction", "content": "Use Du-Form always", "metadata": {}, "created_at": old_ts},
-        {"chunk_id": "log1", "source_type": "routine_log", "content": "Heartbeat ok tick 1", "metadata": {"category": "ops"}, "created_at": old_ts},
-        {"chunk_id": "log2", "source_type": "routine_log", "content": "Heartbeat ok tick 2", "metadata": {"category": "ops"}, "created_at": old_ts},
+        {
+            "chunk_id": "dec1",
+            "source_type": "decision",
+            "content": "Always use PG19",
+            "metadata": {},
+            "created_at": old_ts,
+        },
+        {
+            "chunk_id": "inc1",
+            "source_type": "incident",
+            "content": "OOM outage resolved",
+            "metadata": {},
+            "created_at": old_ts,
+        },
+        {
+            "chunk_id": "cor1",
+            "source_type": "correction",
+            "content": "Use Du-Form always",
+            "metadata": {},
+            "created_at": old_ts,
+        },
+        {
+            "chunk_id": "log1",
+            "source_type": "routine_log",
+            "content": "Heartbeat ok tick 1",
+            "metadata": {"category": "ops"},
+            "created_at": old_ts,
+        },
+        {
+            "chunk_id": "log2",
+            "source_type": "routine_log",
+            "content": "Heartbeat ok tick 2",
+            "metadata": {"category": "ops"},
+            "created_at": old_ts,
+        },
     ]
     conn = FakePgConn(rows=rows)
     bridge = embedder_mod.TieredEmbedderBridge(http_url="http://127.0.0.1:9/unavailable", timeout_s=0.1)
