@@ -1,0 +1,14 @@
+[package]
+name = "omnidesk-tray"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native Windows System Tray Companion & OpenLogi-grade controller for OmniDesk"
+
+[dependencies]
+anyhow.workspace = true
+windows.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tokio = { workspace = true, features = ["rt", "time"] }

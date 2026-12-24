@@ -1,0 +1,72 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/gamakay-protocol",
+    "crates/gamakay-cli",
+    "crates/gamakay-daemon",
+    "crates/ry-firmware-tools",
+    "crates/omnidesk-tray",
+]
+
+[workspace.package]
+version = "0.2.0-b0"
+edition = "2024"
+license = "MIT"
+authors = ["OmniDesk Contributors"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+hidapi = { version = "2.6", default-features = false, features = ["windows-native"] }
+tokio = { version = "1.43", features = ["full"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp"] }
+ab_glyph = "0.2"
+rumqttc = "0.25"
+axum = { version = "0.8", features = ["ws", "json"] }
+toml = "1.0"
+hex = "0.4"
+crc32fast = "1.4"
+flate2 = "1.0"
+rand = "0.10"
+zip = { version = "9.0", default-features = false, features = ["deflate"] }
+aes = "0.9"
+serialport = "4.6"
+windows = { version = "0.101", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "UI",
+    "UI_ViewManagement",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Pipes",
+    "Win32_System_IO",
+    "Win32_System_Threading",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Devices_Bluetooth",
+    "Devices_Bluetooth_GenericAttributeProfile",
+    "Devices_Enumeration",
+    "Storage_Streams",
+    "Win32_System_SystemInformation",
+    "Win32_System_Power",
+    "Win32_System_Shutdown",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
+    "Win32_System_StationsAndDesktops",
+] }

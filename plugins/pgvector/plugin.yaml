@@ -1,0 +1,15 @@
+name: pgvector
+version: 2.0.0
+description: PG19 hybrid vector + RRF MemoryProvider with TieredOnnxEmbedder, folded recall HTML, feedback learning, and 30-day rolling compaction
+author: FaserF
+license: MIT
+provides_tools:
+  - pgvector_search
+  - pgvector_remember
+  - pgvector_forget
+  - pgvector_profile
+  - pgvector_dialectic
+  - pgvector_compact
+provides_hooks:
+  - telegram_callback_query
+  - telegram_message_reaction

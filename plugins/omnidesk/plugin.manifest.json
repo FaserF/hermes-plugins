@@ -1,0 +1,20 @@
+{
+  "id": "omnidesk",
+  "name": "OmniDesk Hardware Control",
+  "version": "0.8.0b3",
+  "release_tag": "v0.8.0b3",
+  "description": "Official optional Windows add-on for 8000 Hz Hall-Effect keyboards (GamaKay TK75 HE V2), DXGI GPU Ambilight, Desk Glow, Logitech MX Master 3, and Home Assistant MQTT.",
+  "platforms": [
+    "windows"
+  ],
+  "asset_name_pattern": "hermes-plugin-omnidesk-windows-{version}.zip",
+  "sidecar_binary": "gamakay-daemon.exe",
+  "local_api_port": 17890,
+  "supports_offline": true,
+  "cargo_workspace": "plugins/omnidesk/Cargo.toml",
+  "binaries": [
+    "gamakay-daemon",
+    "omnidesk-tray",
+    "gamakay-cli"
+  ]
+}

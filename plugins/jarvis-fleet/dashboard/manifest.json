@@ -1,0 +1,8 @@
+{
+  "name": "jarvis-fleet",
+  "label": "Jarvis Fleet",
+  "description": "Live fleet health and quick links for Hermes Webapp and Hermes Desktop",
+  "icon": "Server",
+  "version": "0.1.0",
+  "api": "plugin_api.py"
+}

@@ -1,0 +1,7 @@
+name: windows-automation
+version: 0.1.0
+description: Windows Tasker-compatible automation engine, Ad-Silence auto-mute, and unified permissions inspector
+author: Fabian Seitz (FaserF)
+license: MIT
+dashboard:
+  api: plugin_api.py

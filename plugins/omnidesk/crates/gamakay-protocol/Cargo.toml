@@ -1,0 +1,23 @@
+[package]
+name = "gamakay-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Clean-room Rust HID driver and protocol implementation for GamaKay RY5088 (TK75 HE V2 ISO) keyboards"
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+hidapi.workspace = true
+image.workspace = true
+ab_glyph.workspace = true
+hex.workspace = true
+crc32fast.workspace = true
+windows = { workspace = true, optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true }

@@ -1,0 +1,19 @@
+[package]
+name = "gamakay-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Command-line configurator, diagnostics, and real-time RGB/screen tool for GamaKay TK75 HE V2"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+hex.workspace = true
+image.workspace = true
+hidapi.workspace = true
+gamakay-protocol = { path = "../gamakay-protocol" }

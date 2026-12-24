@@ -1,0 +1,7 @@
+name: jarvis-fleet
+version: 0.1.0
+description: Live fleet health & hub overview for Hermes Webapp and Desktop (Jarvis Hub, OmniRoute, MCPHub, Home Assistant, Hermes API)
+author: Fabian Seitz (FaserF)
+license: MIT
+dashboard:
+  manifest: dashboard/manifest.json

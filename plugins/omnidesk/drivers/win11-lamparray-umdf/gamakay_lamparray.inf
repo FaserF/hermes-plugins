@@ -1,0 +1,62 @@
+; SPDX-License-Identifier: MIT
+; gamakay_lamparray.inf - UMDF 2.x Virtual HID LampArray Driver for GamaKay TK75 HE V2 (ISO-DE)
+; Exposes Usage Page 0x59 (Lighting and Illumination) to Windows 11 Dynamic Lighting.
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ManufacturerName%
+CatalogFile = gamakay_lamparray.cat
+DriverVer   = 11/11/2026,0.1.0.0
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64.10.0...22621
+
+[Standard.NTamd64.10.0...22621]
+%DeviceName% = GamakayLampArray_Install, Root\GamakeyLampArray
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+gamakay_lamparray.dll = 1
+
+[DestinationDirs]
+UMDriverCopy = 12,UMDF
+
+[UMDriverCopy]
+gamakay_lamparray.dll
+
+; =================== UMDF2 + mshidumdf.sys Installation ===================
+
+[GamakayLampArray_Install.NT]
+CopyFiles = UMDriverCopy
+Include   = MsHidUmdf.inf
+Needs     = MsHidUmdf.NT
+
+[GamakayLampArray_Install.NT.HW]
+Include = MsHidUmdf.inf
+Needs   = MsHidUmdf.NT.HW
+
+[GamakayLampArray_Install.NT.Services]
+Include = MsHidUmdf.inf
+Needs   = MsHidUmdf.NT.Services
+
+[GamakayLampArray_Install.NT.Wdf]
+UmdfService              = gamakay_lamparray, GamakayLampArray_UmdfService
+UmdfServiceOrder         = gamakay_lamparray
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+UmdfFileObjectPolicy     = AllowNullAndUnknownFileObjects
+UmdfMethodNeitherAction  = Copy
+UmdfFsContextUsePolicy   = CannotUseFsContext2
+
+[GamakayLampArray_UmdfService]
+ServiceBinary  = %12%\UMDF\gamakay_lamparray.dll
+UmdfLibraryVersion = 2.33.0
+
+[Strings]
+ManufacturerName = "Gamakey-OpenSoft"
+DeviceName       = "GamaKay TK75 HE V2 Dynamic Lighting (LampArray)"
+DiskName         = "GamaKay OpenSoft LampArray Installation Media"

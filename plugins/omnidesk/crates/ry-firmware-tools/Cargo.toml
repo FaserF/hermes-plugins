@@ -1,0 +1,22 @@
+[package]
+name = "ry-firmware-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Offline RongYuan x1 firmware container decryptor, AT32F405 vector analyzer, and safety validator"
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+hex.workspace = true
+crc32fast.workspace = true
+flate2.workspace = true
+rand.workspace = true
+zip.workspace = true
+aes.workspace = true

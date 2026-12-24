@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#070a0f" />
+    </linearGradient>
+    
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Ambient Glow Gradients -->
+    <radialGradient id="topAmbiGlow" cx="50%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#4facfe" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="bottomAmbiGlow" cx="50%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="coreNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base App Tile -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="4" />
+  
+  <!-- Ambient Radiance Pools -->
+  <circle cx="256" cy="110" r="170" fill="url(#topAmbiGlow)" filter="url(#softGlow)" />
+  <circle cx="256" cy="400" r="160" fill="url(#bottomAmbiGlow)" filter="url(#softGlow)" />
+
+  <!-- Monitor Display Frame (Ambilight Host) -->
+  <g transform="translate(116, 80)">
+    <!-- Monitor Backlight Halo Rays -->
+    <path d="M 10,-8 L 270,-8" stroke="#00f2fe" stroke-width="8" stroke-linecap="round" opacity="0.85" filter="url(#glowFilter)" />
+    <path d="M -8,10 L -8,150" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" opacity="0.85" filter="url(#glowFilter)" />
+    <path d="M 288,10 L 288,150" stroke="#818cf8" stroke-width="8" stroke-linecap="round" opacity="0.85" filter="url(#glowFilter)" />
+    
+    <!-- Monitor Screen Body -->
+    <rect x="0" y="0" width="280" height="160" rx="14" fill="#151b28" stroke="#334155" stroke-width="3" />
+    <!-- Inner Screen Display Area -->
+    <rect x="10" y="10" width="260" height="140" rx="8" fill="#0b0f19" />
+    
+    <!-- Waveform / Spectrum in Screen -->
+    <path d="M 24,80 Q 55,40 90,80 T 160,80 T 230,80 T 256,80" fill="none" stroke="url(#coreNeon)" stroke-width="3" opacity="0.75" />
+    <circle cx="160" cy="80" r="4" fill="#38bdf8" filter="url(#glowFilter)" />
+    
+    <!-- Monitor Stand -->
+    <path d="M 125,160 L 120,188 L 160,188 L 155,160 Z" fill="#1e293b" />
+    <rect x="105" y="188" width="70" height="6" rx="3" fill="#334155" />
+  </g>
+
+  <!-- Central Dynamic Omni Loop / "O" Emblem -->
+  <g transform="translate(256, 256)" filter="url(#glowFilter)">
+    <!-- Outer Orbital Ring -->
+    <circle cx="0" cy="0" r="46" fill="none" stroke="url(#coreNeon)" stroke-width="8" stroke-linecap="round" stroke-dasharray="180 50" />
+    <!-- Core Pulse Center -->
+    <circle cx="0" cy="0" r="18" fill="url(#coreNeon)" />
+    <circle cx="0" cy="0" r="8" fill="#ffffff" />
+  </g>
+
+  <!-- Keyboard Base & Desk Glow (Bottom Ambience) -->
+  <g transform="translate(100, 335)">
+    <!-- Desk Glow Backlight Under Keyboard -->
+    <rect x="12" y="38" width="288" height="42" rx="12" fill="#f43f5e" opacity="0.35" filter="url(#softGlow)" />
+    
+    <!-- Keyboard Chassis -->
+    <rect x="0" y="0" width="312" height="74" rx="12" fill="#182030" stroke="#475569" stroke-width="2.5" />
+    
+    <!-- Side Glow Bars -->
+    <rect x="4" y="14" width="4" height="46" rx="2" fill="#38bdf8" filter="url(#glowFilter)" />
+    <rect x="304" y="14" width="4" height="46" rx="2" fill="#f43f5e" filter="url(#glowFilter)" />
+
+    <!-- 128x128 Mini TFT Screen on Keyboard -->
+    <rect x="254" y="12" width="42" height="26" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+    <circle cx="275" cy="25" r="5" fill="#38bdf8" filter="url(#glowFilter)" />
+
+    <!-- Keyboard Key Rows (Stylized 75% Layout) -->
+    <!-- Row 1 (F-Row / Num) -->
+    <g fill="#243046" stroke="#0f172a" stroke-width="1">
+      <rect x="16" y="12" width="16" height="11" rx="2.5" />
+      <rect x="36" y="12" width="16" height="11" rx="2.5" />
+      <rect x="56" y="12" width="16" height="11" rx="2.5" />
+      <rect x="76" y="12" width="16" height="11" rx="2.5" />
+      <rect x="96" y="12" width="16" height="11" rx="2.5" />
+      <rect x="116" y="12" width="16" height="11" rx="2.5" />
+      <rect x="136" y="12" width="16" height="11" rx="2.5" />
+      <rect x="156" y="12" width="16" height="11" rx="2.5" />
+      <rect x="176" y="12" width="16" height="11" rx="2.5" />
+      <rect x="196" y="12" width="16" height="11" rx="2.5" />
+      <rect x="216" y="12" width="26" height="11" rx="2.5" fill="#334155" />
+    </g>
+    <!-- Row 2 (Alpha) -->
+    <g fill="#243046" stroke="#0f172a" stroke-width="1">
+      <rect x="16" y="27" width="22" height="12" rx="2.5" />
+      <rect x="42" y="27" width="16" height="12" rx="2.5" fill="#38bdf8" opacity="0.85" filter="url(#glowFilter)" />
+      <rect x="62" y="27" width="16" height="12" rx="2.5" fill="#818cf8" opacity="0.85" filter="url(#glowFilter)" />
+      <rect x="82" y="27" width="16" height="12" rx="2.5" fill="#a855f7" opacity="0.85" filter="url(#glowFilter)" />
+      <rect x="102" y="27" width="16" height="12" rx="2.5" fill="#c084fc" opacity="0.85" filter="url(#glowFilter)" />
+      <rect x="122" y="27" width="16" height="12" rx="2.5" />
+      <rect x="142" y="27" width="16" height="12" rx="2.5" />
+      <rect x="162" y="27" width="16" height="12" rx="2.5" />
+      <rect x="182" y="27" width="16" height="12" rx="2.5" />
+      <rect x="202" y="27" width="16" height="12" rx="2.5" />
+      <rect x="222" y="27" width="20" height="12" rx="2.5" />
+      <!-- Knob -->
+      <circle cx="275" cy="53" r="10" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+      <circle cx="275" cy="53" r="4" fill="#a855f7" filter="url(#glowFilter)" />
+    </g>
+    <!-- Row 3 (Bottom Spacebar & Arrows) -->
+    <g fill="#243046" stroke="#0f172a" stroke-width="1">
+      <rect x="16" y="43" width="24" height="16" rx="2.5" />
+      <rect x="44" y="43" width="20" height="16" rx="2.5" />
+      <rect x="68" y="43" width="108" height="16" rx="3" fill="#ec4899" opacity="0.85" filter="url(#glowFilter)" />
+      <rect x="180" y="43" width="18" height="16" rx="2.5" />
+      <rect x="202" y="43" width="18" height="16" rx="2.5" />
+      <rect x="224" y="43" width="18" height="16" rx="2.5" />
+    </g>
+  </g>
+
+  <!-- Ambient Light Corner Nodes (Adalight WS2812B Emulation) -->
+  <circle cx="120" cy="74" r="5" fill="#00f2fe" filter="url(#glowFilter)" />
+  <circle cx="392" cy="74" r="5" fill="#818cf8" filter="url(#glowFilter)" />
+  <circle cx="104" cy="405" r="5" fill="#38bdf8" filter="url(#glowFilter)" />
+  <circle cx="408" cy="405" r="5" fill="#f43f5e" filter="url(#glowFilter)" />
+
+</svg>
