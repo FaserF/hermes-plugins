@@ -90,10 +90,13 @@ class TieredEmbedderBridge:
         *,
         limit: int = 6,
         source_type: str | None = None,
+        use_tsv_column: bool = True,
     ) -> str:
-        """Build PG19 hybrid SQL combining HNSW ``vector(384)``, ``tsvector``, and ``pg_trgm`` RRF."""
+        """Build PG19 hybrid SQL combining HNSW ``vector(384)``, ``tsv_simple``, and ``pg_trgm`` RRF."""
         filter_clause = "AND source_type = $4" if source_type else ""
         safe_limit = max(1, min(int(limit), 50))
+        fts_expr = "tsv_simple" if use_tsv_column else "to_tsvector('simple', coalesce(content, ''))"
+        tsq_expr = "plainto_tsquery('simple', $2)"
         return (
             "WITH vec_hits AS (\n"
             "  SELECT chunk_id, content, metadata,\n"
@@ -104,14 +107,14 @@ class TieredEmbedderBridge:
             f"  ORDER BY embedding <=> $1::vector(384) ASC LIMIT {safe_limit * 4}\n"
             "), lex_hits AS (\n"
             "  SELECT chunk_id, content, metadata,\n"
-            "         ts_rank_cd(to_tsvector('german', coalesce(content, '')), websearch_to_tsquery('german', $2))\n"
+            f"         ts_rank_cd({fts_expr}, {tsq_expr})\n"
             "           + similarity(coalesce(content, ''), $2) AS lex_score,\n"
             "         ROW_NUMBER() OVER (\n"
-            "           ORDER BY (ts_rank_cd(to_tsvector('german', coalesce(content, '')), websearch_to_tsquery('german', $2))\n"
+            f"           ORDER BY (ts_rank_cd({fts_expr}, {tsq_expr})\n"
             "                     + similarity(coalesce(content, ''), $2)) DESC\n"
             "         ) AS lex_rank\n"
             "  FROM rag_chunks\n"
-            f"  WHERE (to_tsvector('german', coalesce(content, '')) @@ websearch_to_tsquery('german', $2)\n"
+            f"  WHERE ({fts_expr} @@ {tsq_expr}\n"
             "         OR content % $2)\n"
             f"        {filter_clause}\n"
             f"  LIMIT {safe_limit * 4}\n"
@@ -135,21 +138,30 @@ class TieredEmbedderBridge:
         limit: int = 6,
         source_type: str | None = None,
     ) -> list[HybridSearchHit]:
-        """Execute PG19 hybrid vector + tsvector/trigram RRF search via asyncpg connection."""
+        """Execute PG19 hybrid vector + tsv_simple/trigram RRF search via asyncpg connection."""
         clean_q = (query or "").strip()
         if not clean_q or pg_conn is None:
             return []
         emb = await self.embed_text_async(clean_q)
         vec_literal = "[" + ",".join(f"{v:.6f}" for v in emb.vector) + "]"
-        sql = self.build_pg19_hybrid_sql(limit=limit, source_type=source_type)
+        sql = self.build_pg19_hybrid_sql(limit=limit, source_type=source_type, use_tsv_column=True)
         params: list[Any] = [vec_literal, clean_q, max(1, min(int(limit), 50))]
         if source_type:
             params.append(source_type)
         try:
             rows = await pg_conn.fetch(sql, *params)
         except Exception as exc:
-            logger.warning("PG19 hybrid_search failed, returning empty hits: %s", exc)
-            return []
+            if "tsv_simple" in str(exc):
+                logger.debug("tsv_simple column absent (%s); falling back to expression FTS", exc)
+                fallback_sql = self.build_pg19_hybrid_sql(limit=limit, source_type=source_type, use_tsv_column=False)
+                try:
+                    rows = await pg_conn.fetch(fallback_sql, *params)
+                except Exception as fb_exc:
+                    logger.warning("PG19 hybrid_search fallback failed: %s", fb_exc)
+                    return []
+            else:
+                logger.warning("PG19 hybrid_search failed, returning empty hits: %s", exc)
+                return []
         hits: list[HybridSearchHit] = []
         for row in rows or []:
             hits.append(

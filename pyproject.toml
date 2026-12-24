@@ -4,7 +4,7 @@ version = "2.0.0"
 description = "Public Hermes Agent plugins for PG19 hybrid vector memory, Telegram Bot API 9.x intelligence, and OmniRoute reply footers."
 requires-python = ">=3.13"
 dependencies = [
-    "faserf-ai-core @ https://github.com/FaserF/repo-template/releases/download/v8.10.0/faserf_ai_core-8.10.0-py3-none-any.whl",
+    "faserf-ai-core @ https://github.com/FaserF/repo-template/releases/download/v9.2.1/faserf_ai_core-9.2.1-py3-none-any.whl",
     "aiohttp>=3.10",
     "pyyaml>=6.0",
 ]

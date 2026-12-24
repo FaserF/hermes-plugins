@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import asyncio
 import json
 from typing import Any
 
+from .embedder_bridge import _run_coro_sync
 from .pg_ops import (
     close_if_unpooled,
     delete_memory,
@@ -14,7 +14,7 @@ from .pg_ops import (
     get_sync_pg_conn,
     query_falkor_entities,
 )
-from .retention_compactor import compact_routine_logs
+from .retention_compactor import pgvector_compact
 
 
 def _schema(
@@ -77,6 +77,29 @@ TOOL_SCHEMAS: tuple[dict[str, Any], ...] = (
 )
 
 
+async def pgvector_compact_async(
+    provider: Any,
+    *,
+    routine_days: int = 30,
+    pg_conn: Any = None,
+) -> dict[str, Any]:
+    """Async helper for ``pgvector_compact`` usable directly inside event loops."""
+    owned_conn = False
+    conn = pg_conn
+    if conn is None:
+        conn = get_sync_pg_conn(provider._pg_conn_factory)
+        owned_conn = True
+    try:
+        return await pgvector_compact(
+            conn,
+            routine_days=routine_days,
+            embedder=getattr(provider, "_embedder", None),
+        )
+    finally:
+        if owned_conn:
+            close_if_unpooled(conn)
+
+
 def run_tool(provider: Any, tool_name: str, args: dict[str, Any]) -> str:
     """Dispatch a Hermes ``pgvector_*`` tool call to live PG19 operations."""
     if tool_name == "pgvector_search":
@@ -125,30 +148,10 @@ def run_tool(provider: Any, tool_name: str, args: dict[str, Any]) -> str:
             ensure_ascii=False,
         )
     if tool_name == "pgvector_compact":
-        from faserf_ai_core.vector.retention import RetentionPolicy
-
-        conn = get_sync_pg_conn(provider._pg_conn_factory)
-        if conn is not None and hasattr(conn, "fetch"):
-            rep = asyncio.run(
-                compact_routine_logs(
-                    conn,
-                    policy=RetentionPolicy(routine_days=int(args.get("routine_days") or 30)),
-                    embedder=provider._embedder,
-                )
-            )
-            return json.dumps(
-                {
-                    "status": "completed",
-                    "scanned": rep.scanned_count,
-                    "preserved": rep.preserved_count,
-                    "removed": rep.removed_rows,
-                    "groups": rep.compacted_groups,
-                }
-            )
-        return json.dumps(
-            {"status": "deferred", "reason": "async_pg_required", "routine_days": int(args.get("routine_days") or 30)}
-        )
+        days = int(args.get("routine_days") or 30)
+        result = _run_coro_sync(pgvector_compact_async(provider, routine_days=days))
+        return json.dumps(result, ensure_ascii=False)
     return json.dumps({"error": f"Unknown tool: {tool_name}"})
 
 
-__all__ = ["TOOL_SCHEMAS", "run_tool"]
+__all__ = ["TOOL_SCHEMAS", "pgvector_compact_async", "run_tool"]

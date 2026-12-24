@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import os
+import re
 import sys
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -141,12 +143,19 @@ async def compact_routine_logs(
             "INSERT INTO rag_chunks "
             "(chunk_id, source_type, source_id, title, content, metadata, embedding, created_at) "
             "VALUES ($1, 'compacted_summary', $2, $3, $4, $5::jsonb, $6::vector(384), NOW()) "
-            "ON CONFLICT (chunk_id) DO NOTHING;"
+            "ON CONFLICT (chunk_id) DO UPDATE SET "
+            "title = EXCLUDED.title, content = EXCLUDED.content, "
+            "metadata = EXCLUDED.metadata, embedding = COALESCE(EXCLUDED.embedding, rag_chunks.embedding);"
         )
         delete_sql = "DELETE FROM rag_chunks WHERE chunk_id = ANY($1::text[]);"
-        meta_json = (
-            f'{{"bucket": "{bucket_key}", "compacted_count": {len(source_ids)}, '
-            f'"backend": "{emb.backend}", "cutoff": "{report.cutoff_iso}"}}'
+        meta_json = json.dumps(
+            {
+                "bucket": bucket_key,
+                "compacted_count": len(source_ids),
+                "backend": emb.backend,
+                "cutoff": report.cutoff_iso,
+            },
+            ensure_ascii=False,
         )
         await pg_conn.execute(
             upsert_sql,
@@ -172,10 +181,76 @@ async def compact_routine_logs(
     return report
 
 
+class _SyncPgAsyncAdapter:
+    """Wrap a sync DB-API connection (``.cursor()``) with asyncpg ``fetch``/``execute``."""
+
+    def __init__(self, sync_conn: Any) -> None:
+        self._conn = sync_conn
+
+    async def fetch(self, sql: str, *args: Any) -> list[dict[str, Any]]:
+        pg_sql = re.sub(r"\$(\d+)", "%s", sql)
+        with self._conn.cursor() as cur:
+            cur.execute(pg_sql, args)
+            rows = cur.fetchall() or []
+        out: list[dict[str, Any]] = []
+        for row in rows:
+            if isinstance(row, dict):
+                out.append(row)
+            else:
+                out.append(
+                    {
+                        "chunk_id": row[0],
+                        "source_type": row[1],
+                        "content": row[2],
+                        "metadata": row[3] if isinstance(row[3], dict) else (json.loads(row[3]) if row[3] else {}),
+                        "created_at": row[4],
+                    }
+                )
+        return out
+
+    async def execute(self, sql: str, *args: Any) -> str:
+        pg_sql = re.sub(r"\$(\d+)", "%s", sql)
+        with self._conn.cursor() as cur:
+            cur.execute(pg_sql, args)
+        if hasattr(self._conn, "commit"):
+            self._conn.commit()
+        return "OK"
+
+
+async def pgvector_compact(
+    pg_conn: Any,
+    *,
+    routine_days: int = 30,
+    embedder: TieredEmbedderBridge | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Async compaction helper supporting both asyncpg and sync psycopg connections."""
+    days = max(1, int(routine_days))
+    if pg_conn is None:
+        return {"status": "skipped", "reason": "no_pg_conn", "routine_days": days}
+    target_conn = pg_conn if hasattr(pg_conn, "fetch") else _SyncPgAsyncAdapter(pg_conn)
+    rep = await compact_routine_logs(
+        target_conn,
+        policy=RetentionPolicy(routine_days=days),
+        embedder=embedder,
+        now=now,
+    )
+    return {
+        "status": "completed",
+        "cutoff_iso": rep.cutoff_iso,
+        "scanned": rep.scanned_count,
+        "preserved": rep.preserved_count,
+        "removed": rep.removed_rows,
+        "groups": rep.compacted_groups,
+        "summary_chunk_ids": rep.summary_chunk_ids,
+    }
+
+
 __all__ = [
     "PROTECTED_SOURCE_TYPES",
     "PROTECTED_TAGS",
     "CompactionReport",
     "compact_routine_logs",
     "is_protected_entry",
+    "pgvector_compact",
 ]

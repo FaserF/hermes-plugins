@@ -16,6 +16,11 @@ for _extra_lib in (os.getenv("HERMES_EXTRA_LIB_DIR", "").strip(), "/opt/data/lib
 
 from faserf_ai_core.telegram.html_renderer import enforce_du_form  # noqa: E402
 
+from .autopilot_feedback import (  # noqa: E402
+    enforce_autopilot_vetoes,
+    handle_autopilot_callback,
+)
+
 logger = logging.getLogger("hermes.plugins.pgvector.feedback")
 
 _CALLBACK_RE = re.compile(
@@ -187,8 +192,25 @@ async def handle_telegram_callback(
     *,
     pg_conn: Any = None,
     user_id: str = "",
+    guest_mode: bool = False,
+    sleep_mode: bool = False,
+    manual_override_active: bool = False,
+    minutes_since_manual_override: float | None = None,
+    undo_executor: Any = None,
 ) -> dict[str, Any] | None:
-    """Process a Telegram inline feedback callback if it matches the feedback prefix."""
+    """Process feedback (``fb:...``) or autopilot (``autopilot:undo/block:...``) callbacks."""
+    autopilot_res = await handle_autopilot_callback(
+        data,
+        pg_conn=pg_conn,
+        user_id=user_id,
+        guest_mode=guest_mode,
+        sleep_mode=sleep_mode,
+        manual_override_active=manual_override_active,
+        minutes_since_manual_override=minutes_since_manual_override,
+        undo_executor=undo_executor,
+    )
+    if autopilot_res is not None:
+        return autopilot_res
     event = parse_feedback_callback(data, user_id=user_id)
     if event is None:
         return None
@@ -213,6 +235,8 @@ async def handle_telegram_reaction(
 __all__ = [
     "FeedbackEvent",
     "apply_feedback",
+    "enforce_autopilot_vetoes",
+    "handle_autopilot_callback",
     "handle_telegram_callback",
     "handle_telegram_reaction",
     "parse_feedback_callback",

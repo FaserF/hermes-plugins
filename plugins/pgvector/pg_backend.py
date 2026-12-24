@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import json
 import logging
 import os
 import re
@@ -61,7 +62,7 @@ def recall_preferences_and_episodes(conn: Any, query: str) -> tuple[list[str], l
                 "SELECT approach, outcome, lessons_learned FROM episodic_logs "
                 "WHERE to_tsvector('simple', coalesce(approach, '') || ' ' || "
                 "coalesce(outcome, '') || ' ' || coalesce(lessons_learned, '')) "
-                "@@ websearch_to_tsquery('simple', %(q)s) "
+                "@@ plainto_tsquery('simple', %(q)s) "
                 "ORDER BY timestamp DESC LIMIT 2;",
                 {"q": query},
             )
@@ -132,26 +133,34 @@ def upsert_preference_and_vector(
         if conn is None or not hasattr(conn, "cursor"):
             return {"error": "PostgreSQL unavailable"}
         vec_literal = "[" + ",".join(f"{v:.6f}" for v in vec) + "]" if vec else None
+        meta_json = json.dumps(
+            {"category": category, "key": norm_key, "source": source},
+            ensure_ascii=False,
+        )
         try:
             with conn.cursor() as cur:
                 cur.execute(
-                    "INSERT INTO semantic_preferences (category, key, value, source, confidence, updated_at) "
-                    "VALUES (%s, %s, %s, %s, %s, NOW()) "
+                    "INSERT INTO semantic_preferences (category, key, value, source, confidence, valid_until, updated_at) "
+                    "VALUES (%s, %s, %s, %s, %s, NULL, NOW()) "
                     "ON CONFLICT (category, key) DO UPDATE SET "
                     "value = EXCLUDED.value, source = EXCLUDED.source, "
-                    "confidence = GREATEST(semantic_preferences.confidence, EXCLUDED.confidence), updated_at = NOW();",
+                    "confidence = GREATEST(semantic_preferences.confidence, EXCLUDED.confidence), "
+                    "valid_until = NULL, updated_at = NOW();",
                     (category, norm_key, clean_val, source, float(confidence)),
                 )
                 cur.execute(
                     "INSERT INTO rag_chunks (chunk_id, source_type, source_id, title, content, metadata, embedding, created_at) "
                     "VALUES (%s, 'user_fact', %s, %s, %s, %s::jsonb, %s::vector(384), NOW()) "
-                    "ON CONFLICT (chunk_id) DO UPDATE SET content = EXCLUDED.content, embedding = EXCLUDED.embedding;",
+                    "ON CONFLICT (chunk_id) DO UPDATE SET "
+                    "source_type = EXCLUDED.source_type, source_id = EXCLUDED.source_id, "
+                    "title = EXCLUDED.title, content = EXCLUDED.content, metadata = EXCLUDED.metadata, "
+                    "embedding = COALESCE(EXCLUDED.embedding, rag_chunks.embedding);",
                     (
                         chunk_id,
                         norm_key,
                         f"User Preference / Fact ({category}: {norm_key})",
                         clean_val,
-                        f'{{"category": "{category}", "key": "{norm_key}", "source": "{source}"}}',
+                        meta_json,
                         vec_literal,
                     ),
                 )
@@ -203,7 +212,9 @@ def insert_episodic_turn(
                     "INSERT INTO user_preference_weights (category, accepted_count, rejected_count, weight, recommended_tier, updated_at) "
                     "VALUES (%s, 1, 0, 0.95, 'tier_b', NOW()) "
                     "ON CONFLICT (category) DO UPDATE SET "
-                    "accepted_count = user_preference_weights.accepted_count + 1, updated_at = NOW();",
+                    "accepted_count = user_preference_weights.accepted_count + 1, "
+                    "weight = LEAST(1.0, user_preference_weights.weight + 0.02), "
+                    "updated_at = NOW();",
                     (agent_id,),
                 )
             conn.commit()
