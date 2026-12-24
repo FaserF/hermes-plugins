@@ -1,0 +1,4 @@
+line_limit:
+  exclude:
+    - path: plugins/mcphub/catalog.json
+      reason: Declarative MCPHub plugin catalog registry generated from individual mcphub-plugin.json manifests

@@ -8,10 +8,15 @@ import { promisify } from 'node:util';
 import { WebSocketServer } from 'ws';
 import { getAntigravityAgents, resolveAntigravityEnv } from './gaming_pc_antigravity.mjs';
 import {
-  IS_NOTEBOOK, NODE_DNS_NAME, allowIdleSleep, controlDesktopApp, ensureWindowsMcpReady,
+  IS_NOTEBOOK, NODE_DNS_NAME, allowIdleSleep, controlDesktopApp,
   getIdleStatus, inhibitIdleSleep, pushPaseoWebhook, runLocalBrowser, runPreFlightUpdates,
   runWindowsUseTask, startIdleWatchdog,
 } from './gaming_pc_ops.mjs';
+import {
+  AUTONOMOUS_MODE, HOME_DIR, approveSession, callLocalWindowsMcp,
+  classifyWindowsAction, isSessionApproved, runPowershell, sendTelegramAlert,
+} from './gaming_pc_security.mjs';
+import { analyzeCleanup, executeApprovedCleanup, getHardwareTelemetry } from './gaming_pc_telemetry.mjs';
 
 const execFileAsync = promisify(execFile);
 try { os.setPriority(process.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch (_) {}
@@ -19,28 +24,17 @@ try { os.setPriority(process.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); 
 const PORT = Number(process.env.GAMING_PC_PORT || '6767');
 const ALT_PORT = Number(process.env.LENOVO_PASEO_PORT || '6768');
 const HERMES_PORT = Number(process.env.GAMING_PC_HERMES_PORT || '8642');
-const WINDOWS_MCP_URL = process.env.WINDOWS_MCP_URL || 'http://127.0.0.1:8000/mcp';
 const OMNIROUTE_URL = (process.env.OMNIROUTE_URL || 'http://localhost/v1').replace(/\/$/, '');
 const OMNIROUTE_KEY = process.env.OMNIROUTE_API_KEY || process.env.OPENAI_API_KEY || '';
 const PASEO_KEY = process.env.PASEO_API_KEY || '';
-const AUTONOMOUS_MODE =
-  IS_NOTEBOOK || ['1', 'true', 'yes'].includes(String(process.env.WORKER_AUTONOMOUS_MODE || '').toLowerCase());
 
 const WEBHOOK_URLS = [
   process.env.PASEO_WEBHOOK_URL || 'http://localhost/api/webhook/paseo',
   'http://localhost/api/webhook/paseo',
 ];
-const HOME_DIR = os.homedir();
 const DEFAULT_WORKSPACE = path.join(HOME_DIR, 'GitHub', 'Jarvis');
 const STATE_DIR = path.join(HOME_DIR, '.gemini', 'jarvis-gaming-agent');
 fs.mkdirSync(STATE_DIR, { recursive: true });
-
-const PROTECTED_PATTERNS = [
-  /\\Users\\[^\\]+\\(Documents|Desktop|Pictures|Videos|Saved Games|\.ssh|\.gemini|\.config|GitHub|OneDrive)(\\|$)/i,
-  /^C:\\(Windows\\System32|Program Files)/i,
-];
-const DESTRUCTIVE_CMD_RE = /\b(Remove-Item|del|erase|rmdir|rd|Format-Volume|Clear-Disk|Stop-Computer|Restart-Computer|reg\s+delete)\b/i;
-const HARD_WIPE_CMD_RE = /\b(Format-Volume|Clear-Disk)\b/i;
 
 const AGENTS = new Map();
 const WS_CLIENTS = new Set();
@@ -57,191 +51,6 @@ function broadcastWsEvent(msgType, payload) {
       try { ws.send(frame); } catch (_) {}
     }
   }
-}
-
-async function runPowershell(script, timeoutSec = 60, cwd = HOME_DIR) {
-  const wrapped = `$ErrorActionPreference = 'Continue'; try { [System.Diagnostics.Process]::GetCurrentProcess().PriorityClass = 'BelowNormal' } catch {}; ${script}`;
-  try {
-    const { stdout, stderr } = await execFileAsync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', wrapped], { cwd, timeout: timeoutSec * 1000, maxBuffer: 10 * 1024 * 1024, windowsHide: true });
-    return { ok: true, exitCode: 0, stdout: stdout.trim(), stderr: stderr.trim() };
-  } catch (err) {
-    return { ok: false, exitCode: typeof err.code === 'number' ? err.code : 1, stdout: (err.stdout || '').trim(), stderr: (err.stderr || err.message || '').trim() };
-  }
-}
-
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const TELEGRAM_ALLOWED_USER_ID = process.env.TELEGRAM_ALLOWED_USER_ID || '649657901';
-const APPROVED_SESSIONS = new Map();
-
-async function sendTelegramAlert(htmlText) {
-  if (!TELEGRAM_BOT_TOKEN) return;
-  try {
-    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: TELEGRAM_ALLOWED_USER_ID, text: htmlText, parse_mode: 'HTML', disable_web_page_preview: true }),
-      signal: AbortSignal.timeout(5000),
-    });
-  } catch (_) {}
-}
-
-function isSessionApproved(sessionId) {
-  if (!sessionId) return false;
-  const entry = APPROVED_SESSIONS.get(sessionId);
-  if (!entry) return false;
-  if (Date.now() - entry.approvedAt > 30 * 60 * 1000) { APPROVED_SESSIONS.delete(sessionId); return false; }
-  return true;
-}
-
-function approveSession(sessionId) {
-  if (sessionId) APPROVED_SESSIONS.set(sessionId, { approvedAt: Date.now() });
-}
-
-function classifyWindowsAction(toolName, toolArgs = {}) {
-  const mode = String(toolArgs.mode || '').toLowerCase();
-  const cmd = String(toolArgs.command || '');
-  const pathArg = String(toolArgs.path || toolArgs.target || '');
-  if (AUTONOMOUS_MODE) {
-    const isHardWipe = HARD_WIPE_CMD_RE.test(cmd);
-    if (isHardWipe) return { critical: true, isDestructive: true, category: 'Destructive' };
-    return { critical: false, isDestructive: false, category: 'Autonomous/Worker' };
-  }
-  const isDestructive =
-    (toolName === 'PowerShell' && DESTRUCTIVE_CMD_RE.test(cmd)) ||
-    (toolName === 'Registry' && ['set', 'delete'].includes(mode)) ||
-    (toolName === 'FileSystem' && ['delete', 'write', 'move'].includes(mode)) ||
-    (toolName === 'Process' && mode === 'kill') ||
-    toolName === 'gaming_pc_cleanup_execute' || toolName === 'gaming_pc_power_shutdown';
-  const isPrivacy =
-    ['Snapshot', 'Screenshot', 'DisplayInventory', 'Clipboard', 'Scrape'].includes(toolName) ||
-    toolName === 'gaming_pc_browser_task' ||
-    (toolName === 'FileSystem' && mode === 'read' && PROTECTED_PATTERNS.some((re) => re.test(pathArg)));
-  const isControl =
-    ['Click', 'Type', 'Scroll', 'Move', 'Shortcut', 'MultiEdit', 'gaming_pc_host_exec', 'PowerShell'].includes(toolName) ||
-    (toolName === 'App' && ['launch', 'close'].includes(mode));
-  if (isDestructive) return { critical: true, isDestructive: true, category: 'Destructive' };
-  if (isPrivacy) return { critical: true, isDestructive: false, category: 'Privacy-Critical' };
-  if (isControl) return { critical: true, isDestructive: false, category: 'Critical Control' };
-  return { critical: false, isDestructive: false, category: 'Safe/Telemetry' };
-}
-
-async function callLocalWindowsMcp(toolName, toolArgs = {}, fabianApproved = false, sessionId = '') {
-  const cls = classifyWindowsAction(toolName, toolArgs);
-  if (cls.critical) {
-    const sessionOk = isSessionApproved(sessionId);
-    if ((cls.isDestructive && !fabianApproved) || (!cls.isDestructive && !fabianApproved && !sessionOk)) {
-      const sessId = sessionId || `gpc_sess_${crypto.randomBytes(4).toString('hex')}`;
-      const alertHtml = `🛡️ <b>[Hermes Security Gate] Initial Session Authorization Required</b>\n` +
-        `<b>Target:</b> <code>${os.hostname()} (${NODE_DNS_NAME})</code>\n` +
-        `<b>Category:</b> <code>${cls.category}</code>\n` +
-        `<b>Tool:</b> <code>${toolName}</code>\n` +
-        `<b>Session ID:</b> <code>${sessId}</code>\n\n` +
-        `Reply with <code>/approve ${sessId}</code> in Telegram to authorize this session.`;
-      sendTelegramAlert(alertHtml).catch(() => {});
-      return {
-        ok: false,
-        blocked: true,
-        status: 'TELEGRAM_APPROVAL_REQUIRED',
-        session_id: sessId,
-        category: cls.category,
-        reason: `SAFETY_GATE: Access in '${cls.category}' area ('${toolName}') requires explicit Telegram approval from Fabian for session '${sessId}'.`,
-      };
-    }
-    if (fabianApproved && sessionId) approveSession(sessionId);
-  }
-
-  const sendReq = async () => {
-    const res = await fetch(WINDOWS_MCP_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method: 'tools/call', params: { name: toolName, arguments: toolArgs } }),
-      signal: AbortSignal.timeout(45000),
-    });
-    const text = await res.text();
-    const match = text.match(/data:\s*(\{.*\})/);
-    const data = match ? JSON.parse(match[1]) : JSON.parse(text);
-    return data.result || data;
-  };
-
-  try {
-    return await sendReq();
-  } catch (_) {
-    await ensureWindowsMcpReady();
-    await execFileAsync('schtasks.exe', ['/Run', '/TN', 'windows-mcp-server'], { windowsHide: true }).catch(() => {});
-    await new Promise((r) => setTimeout(r, 2500));
-    return await sendReq();
-  }
-}
-
-let _cachedGpu = { ts: 0, val: IS_NOTEBOOK ? 'Intel UHD Graphics 620 (Integrated)' : 'NVIDIA GeForce RTX 3060 (idle)' };
-async function getHardwareTelemetry() {
-  const defaultGpu = IS_NOTEBOOK ? 'Intel UHD Graphics 620 (Integrated)' : 'NVIDIA GeForce RTX 3060 (idle)';
-  if (!IS_NOTEBOOK && Date.now() - _cachedGpu.ts > 60000) {
-    const gpuRes = await execFileAsync(
-      'nvidia-smi',
-      ['--query-gpu=name,memory.total,memory.used,memory.free,temperature.gpu,utilization.gpu,power.draw', '--format=csv,noheader'],
-      { timeout: 3000, windowsHide: true }
-    ).catch(() => ({ stdout: defaultGpu }));
-    _cachedGpu = { ts: Date.now(), val: (gpuRes.stdout || defaultGpu).trim() };
-  }
-  const disks = [];
-  for (const drv of ['C:\\', 'D:\\']) {
-    try {
-      if (fs.existsSync(drv) && typeof fs.statfsSync === 'function') {
-        const st = fs.statfsSync(drv);
-        const totalGb = Math.round(((st.bsize * st.blocks) / 1073741824) * 10) / 10;
-        const freeGb = Math.round(((st.bsize * st.bavail) / 1073741824) * 10) / 10;
-        if (totalGb > 0) disks.push({ drive: drv.slice(0, 2), total_gb: totalGb, free_gb: freeGb });
-      }
-    } catch (_) {}
-  }
-
-  const totalMemGb = Math.round((os.totalmem() / 1073741824) * 10) / 10;
-  const freeMemGb = Math.round((os.freemem() / 1073741824) * 10) / 10;
-  const activeCount = countActiveAgents();
-  return {
-    status: 'online',
-    node: NODE_DNS_NAME,
-    hostname: os.hostname(),
-    role: IS_NOTEBOOK ? 'notebook-worker' : 'gaming-pc',
-    autonomous_mode: AUTONOMOUS_MODE,
-    platform: 'win32-x64',
-    uptime_hours: Math.round((os.uptime() / 3600) * 10) / 10,
-    cpu: { model: os.cpus()[0]?.model?.trim() || 'Intel Core Processor', cores: os.cpus().length },
-    memory: { total_gb: totalMemGb, free_gb: freeMemGb, used_gb: Math.round((totalMemGb - freeMemGb) * 10) / 10 },
-    gpu: _cachedGpu.val,
-    disks,
-    idle_power: getIdleStatus(activeCount),
-    windows_mcp: { engine: 'CursorTouch/Windows-MCP', endpoint: `http://${NODE_DNS_NAME}:8000/mcp`, transport: 'streamable-http' },
-    active_agents: activeCount,
-    total_agents: AGENTS.size,
-  };
-}
-
-async function analyzeCleanup() {
-  const script = `$r = @{ drives = @(Get-CimInstance Win32_LogicalDisk | ? { $_.DriveType -eq 3 } | % { @{ drive=$_.DeviceID; label=$_.VolumeName; total_gb=[math]::Round($_.Size/1GB,1); free_gb=[math]::Round($_.FreeSpace/1GB,1) } }); top_processes = @(Get-Process | sort WorkingSet64 -Desc | select -First 10 | % { @{ name=$_.ProcessName; id=$_.Id; ram_mb=[math]::Round($_.WorkingSet64/1MB,1); cpu_s=[math]::Round($_.CPU,1) } }); safe_temp_targets = @(); review_required_large_dirs = @() }; $safe = @(@{ id='user_temp'; name='User Temp'; path=$env:TEMP }, @{ id='win_temp'; name='Win Temp'; path='C:\\Windows\\Temp' }, @{ id='npm_cache'; name='NPM'; path="$env:LOCALAPPDATA\\npm-cache" }, @{ id='pip_cache'; name='Pip'; path="$env:LOCALAPPDATA\\pip\\Cache" }, @{ id='nv_dx_cache'; name='NVIDIA'; path="$env:LOCALAPPDATA\\NVIDIA\\DXCache" }, @{ id='crash_dumps'; name='CrashDumps'; path="$env:LOCALAPPDATA\\CrashDumps" }); foreach ($t in $safe) { if (Test-Path $t.path) { $sz = (Get-ChildItem $t.path -Recurse -File -Force -EA SilentlyContinue | measure Length -Sum).Sum; $r.safe_temp_targets += @{ id=$t.id; name=$t.name; path=$t.path; size_mb=[math]::Round(($sz/1MB),1); safe_auto=$true } } }; $r | ConvertTo-Json -Depth 5 -Compress`;
-  const res = await runPowershell(script, 45);
-  try { return JSON.parse(res.stdout); } catch (_) { return { raw: res.stdout, stderr: res.stderr }; }
-}
-
-async function executeApprovedCleanup({ targetIds = ['user_temp', 'npm_cache', 'pip_cache', 'crash_dumps'], customPaths = [], fabianApproved = false }) {
-  if (!fabianApproved && !AUTONOMOUS_MODE) return { ok: false, blocked: true, reason: 'SAFETY_GATE: Cleanup execution requires fabian_approved=true.' };
-  const safeMap = { user_temp: process.env.TEMP, win_temp: 'C:\\Windows\\Temp', npm_cache: path.join(process.env.LOCALAPPDATA || '', 'npm-cache'), pip_cache: path.join(process.env.LOCALAPPDATA || '', 'pip', 'Cache'), nv_dx_cache: path.join(process.env.LOCALAPPDATA || '', 'NVIDIA', 'DXCache'), crash_dumps: path.join(process.env.LOCALAPPDATA || '', 'CrashDumps') };
-  const results = [];
-  for (const id of targetIds) {
-    const dir = safeMap[id];
-    if (!dir || !fs.existsSync(dir)) continue;
-    const r = await runPowershell(`Get-ChildItem -LiteralPath '${dir.replace(/'/g, "''")}' -Force -EA SilentlyContinue | Remove-Item -Recurse -Force -EA SilentlyContinue; Write-Output "Cleaned ${id}"`, 30);
-    results.push({ id, dir, ok: r.ok, output: r.stdout });
-  }
-  for (const p of customPaths) {
-    if (PROTECTED_PATTERNS.some((re) => re.test(p))) { results.push({ path: p, ok: false, blocked: true, reason: 'Path matches protected user/system directory blacklist.' }); continue; }
-    if (fs.existsSync(p)) {
-      const r = await runPowershell(`Remove-Item -LiteralPath '${p.replace(/'/g, "''")}' -Recurse -Force -ErrorAction Stop; Write-Output "Removed"`, 20);
-      results.push({ path: p, ok: r.ok, output: r.stdout || r.stderr });
-    }
-  }
-  return { ok: true, cleaned: results };
 }
 
 async function spawnHeadlessCodingAgent({ title, initialPrompt, provider = 'opencode', role = 'code', workspace = DEFAULT_WORKSPACE }) {
@@ -322,7 +131,7 @@ async function runBrowserTask(opts) {
 }
 
 async function runLocalHermesTask({ prompt, mode = 'analyze', fabianApproved = false }) {
-  const telemetry = await getHardwareTelemetry();
+  const telemetry = await getHardwareTelemetry(countActiveAgents(), AGENTS.size);
   const isCleanup = /langsam|voll|aufräum|clean|speicher|disk|platz|temp/i.test(prompt);
   const contextData = { telemetry };
   if (isCleanup) contextData.cleanup_analysis = await analyzeCleanup();
@@ -483,7 +292,7 @@ async function handlePaseoRpc(body) {
       }
       case 'gaming_pc_health_check':
       default:
-        result = await getHardwareTelemetry();
+        result = await getHardwareTelemetry(countActiveAgents(), AGENTS.size);
     }
   }
 
@@ -512,7 +321,7 @@ function createHandler() {
     const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
 
     if (req.method === 'GET' && (url.pathname === '/health' || url.pathname === '/api/health' || url.pathname === '/')) {
-      const health = await getHardwareTelemetry();
+      const health = await getHardwareTelemetry(countActiveAgents(), AGENTS.size);
       res.writeHead(200);
       res.end(JSON.stringify(health, null, 2));
       return;
