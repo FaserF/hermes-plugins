@@ -1,0 +1,1309 @@
+{
+  "schema_version": 1,
+  "custom_count": 38,
+  "store_count": 10,
+  "plugins": [
+    {
+      "name": "android-adb",
+      "version": "1.0.0",
+      "description": "ADB device automation: screenshots, UI dump, tap, swipe, APK, shell.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "android_adb_mcp.js",
+      "path": "android-adb",
+      "tags": [
+        "devices",
+        "mcp",
+        "mcphub",
+        "android-adb"
+      ],
+      "category": "devices",
+      "env": {
+        "required": [],
+        "optional": [
+          "ADB_HOST",
+          "ADB_SSH_KEY",
+          "ADB_SSH_USER",
+          "USE_LOCAL_ADB"
+        ]
+      },
+      "infisical_keys": [
+        "ADB_HOST",
+        "ADB_SSH_KEY",
+        "ADB_SSH_USER",
+        "USE_LOCAL_ADB"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "antigravity-remote",
+      "version": "1.0.0",
+      "description": "Antigravity Cloud Pool: quota checks, remote sessions, diffs.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "antigravity_remote_mcp.js",
+      "path": "antigravity-remote",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "antigravity-remote"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "AGY_BIN",
+          "AGY_RECOMMENDATIONS_FILE",
+          "AGY_REMOTE_STATE_FILE",
+          "AGY_REPOS_INDEX_FILE",
+          "OMNIROUTE_URL",
+          "PASEO_API_KEY",
+          "PASEO_HOST",
+          "PASEO_PORT"
+        ]
+      },
+      "infisical_keys": [
+        "AGY_BIN",
+        "AGY_RECOMMENDATIONS_FILE",
+        "AGY_REMOTE_STATE_FILE",
+        "AGY_REPOS_INDEX_FILE",
+        "OMNIROUTE_URL",
+        "PASEO_API_KEY",
+        "PASEO_HOST",
+        "PASEO_PORT"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "blackboard",
+      "version": "1.0.0",
+      "description": "Multi-agent blackboard: shared notes, status keys, and locks.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "blackboard_mcp.js",
+      "path": "blackboard",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "blackboard"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "PGDATABASE",
+          "PGHOST",
+          "PGPASSWORD",
+          "PGPORT",
+          "PGUSER"
+        ]
+      },
+      "infisical_keys": [
+        "PGDATABASE",
+        "PGHOST",
+        "PGPASSWORD",
+        "PGPORT",
+        "PGUSER"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "cloudflare",
+      "version": "1.0.0",
+      "description": "Cloudflare DNS & edge: records, cache purge, failover.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "cloudflare_mcp.js",
+      "path": "cloudflare",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "cloudflare"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "CF_ACCOUNT_ID",
+          "CF_API_TOKEN",
+          "CF_ZONE_ID"
+        ]
+      },
+      "infisical_keys": [
+        "CF_ACCOUNT_ID",
+        "CF_API_TOKEN",
+        "CF_ZONE_ID"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "colab-worker",
+      "version": "1.0.0",
+      "description": "Google Colab GPU worker (A100/L4/T4): ML/render jobs and cluster status.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "colab_worker_mcp.js",
+      "path": "colab-worker",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "colab-worker"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "COLAB_STATE_PATH",
+          "JULES_TOKENS_PATH"
+        ]
+      },
+      "infisical_keys": [
+        "COLAB_STATE_PATH",
+        "JULES_TOKENS_PATH"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "compute-workers",
+      "version": "1.0.0",
+      "description": "Compute worker orchestration and remote command execution (Dell/Oracle).",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "compute_workers_mcp.js",
+      "path": "compute-workers",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "compute-workers"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": []
+      },
+      "infisical_keys": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "firecrawl",
+      "version": "1.0.0",
+      "description": "Firecrawl web scraper (Markdown extraction) and web/people search.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "firecrawl_mcp.js",
+      "path": "firecrawl",
+      "tags": [
+        "search",
+        "mcp",
+        "mcphub",
+        "firecrawl"
+      ],
+      "category": "search",
+      "env": {
+        "required": [],
+        "optional": [
+          "FIRECRAWL_API_KEY",
+          "FIRECRAWL_API_URL"
+        ]
+      },
+      "infisical_keys": [
+        "FIRECRAWL_API_KEY",
+        "FIRECRAWL_API_URL"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "gaming-pc",
+      "version": "1.0.0",
+      "description": "Gated Windows GPU workstation power, WoL, and status control.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "gaming_pc_mcp.js",
+      "path": "gaming-pc",
+      "tags": [
+        "devices",
+        "mcp",
+        "mcphub",
+        "gaming-pc"
+      ],
+      "category": "devices",
+      "env": {
+        "required": [],
+        "optional": [
+          "APPDATA",
+          "GAMING_PC_FALLBACK_HOST",
+          "GAMING_PC_HERMES_PORT",
+          "GAMING_PC_HOST",
+          "GAMING_PC_PORT",
+          "GAMING_PC_SSH_PORT",
+          "GAMING_PC_SSH_USER",
+          "HA_DESK_POWER_BOOLEAN",
+          "HA_DESK_POWER_SENSOR",
+          "HA_DESK_SWITCH",
+          "HA_MCP_URL",
+          "HA_OPENWRT_WOL_BUTTON",
+          "LENOVO_PASEO_PORT",
+          "LOCALAPPDATA",
+          "OMNIROUTE_API_KEY",
+          "OMNIROUTE_URL",
+          "OPENAI_API_KEY",
+          "PASEO_API_KEY",
+          "PASEO_WEBHOOK_URL",
+          "PLAYWRIGHT_MCP_URL",
+          "SSH_KEY_PATH",
+          "TELEGRAM_ALLOWED_USER_ID",
+          "TELEGRAM_BOT_TOKEN",
+          "TEMP",
+          "WINDOWS_MCP_URL",
+          "WORKER_AUTONOMOUS_MODE"
+        ]
+      },
+      "infisical_keys": [
+        "APPDATA",
+        "GAMING_PC_FALLBACK_HOST",
+        "GAMING_PC_HERMES_PORT",
+        "GAMING_PC_HOST",
+        "GAMING_PC_PORT",
+        "GAMING_PC_SSH_PORT",
+        "GAMING_PC_SSH_USER",
+        "HA_DESK_POWER_BOOLEAN",
+        "HA_DESK_POWER_SENSOR",
+        "HA_DESK_SWITCH",
+        "HA_MCP_URL",
+        "HA_OPENWRT_WOL_BUTTON",
+        "LENOVO_PASEO_PORT",
+        "LOCALAPPDATA",
+        "OMNIROUTE_API_KEY",
+        "OMNIROUTE_URL",
+        "OPENAI_API_KEY",
+        "PASEO_API_KEY",
+        "PASEO_WEBHOOK_URL",
+        "PLAYWRIGHT_MCP_URL",
+        "SSH_KEY_PATH",
+        "TELEGRAM_ALLOWED_USER_ID",
+        "TELEGRAM_BOT_TOKEN",
+        "TEMP",
+        "WINDOWS_MCP_URL",
+        "WORKER_AUTONOMOUS_MODE"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "gitguardian",
+      "version": "1.0.0",
+      "description": "GitGuardian secret-leak scanning, incidents, and honeytokens.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "gitguardian_mcp.js",
+      "path": "gitguardian",
+      "tags": [
+        "security",
+        "mcp",
+        "mcphub",
+        "gitguardian"
+      ],
+      "category": "security",
+      "env": {
+        "required": [],
+        "optional": [
+          "GITGUARDIAN_API_KEY",
+          "GITGUARDIAN_API_URL",
+          "GITGUARDIAN_TOKEN"
+        ]
+      },
+      "infisical_keys": [
+        "GITGUARDIAN_API_KEY",
+        "GITGUARDIAN_API_URL",
+        "GITGUARDIAN_TOKEN"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "google-keep",
+      "version": "1.0.0",
+      "description": "Google Keep notes, shopping lists, and checklists.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "google_keep_mcp.js",
+      "path": "google-keep",
+      "tags": [
+        "comms",
+        "mcp",
+        "mcphub",
+        "google-keep"
+      ],
+      "category": "comms",
+      "env": {
+        "required": [],
+        "optional": [
+          "GOOGLE_KEEP_ANDROID_ID",
+          "GOOGLE_KEEP_CLIENT_SIG",
+          "GOOGLE_KEEP_EMAIL",
+          "GOOGLE_MASTER_TOKEN",
+          "HA_MCP_URL"
+        ]
+      },
+      "infisical_keys": [
+        "GOOGLE_KEEP_ANDROID_ID",
+        "GOOGLE_KEEP_CLIENT_SIG",
+        "GOOGLE_KEEP_EMAIL",
+        "GOOGLE_MASTER_TOKEN",
+        "HA_MCP_URL"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "google-news",
+      "version": "1.0.0",
+      "description": "Google News RSS headlines and topic feeds.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "google_news_mcp.js",
+      "path": "google-news",
+      "tags": [
+        "search",
+        "mcp",
+        "mcphub",
+        "google-news"
+      ],
+      "category": "search",
+      "env": {
+        "required": [],
+        "optional": []
+      },
+      "infisical_keys": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "hermes-agent-hub",
+      "version": "1.0.0",
+      "description": "Hermes Hub Bridge: RAG, memory, cron, Kanban, A2A, Telegram, skills.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "hermes_agent_hub_mcp.js",
+      "path": "hermes-agent-hub",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "hermes-agent-hub"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "HERMES_API_KEY",
+          "HOST_ROOT",
+          "JARVIS_API_URL",
+          "JARVIS_INTERNAL_SECRET",
+          "JARVIS_STACK_ID",
+          "KOMODO_API_KEY",
+          "KOMODO_API_SECRET",
+          "KOMODO_API_URL",
+          "KOMODO_SERVER_ID"
+        ]
+      },
+      "infisical_keys": [
+        "HERMES_API_KEY",
+        "HOST_ROOT",
+        "JARVIS_API_URL",
+        "JARVIS_INTERNAL_SECRET",
+        "JARVIS_STACK_ID",
+        "KOMODO_API_KEY",
+        "KOMODO_API_SECRET",
+        "KOMODO_API_URL",
+        "KOMODO_SERVER_ID"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "home-assistant-dev",
+      "version": "1.0.0",
+      "description": "Dev Home Assistant REST API bridge (config check, logs, deploy).",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "home_assistant_dev_mcp.js",
+      "path": "home-assistant-dev",
+      "tags": [
+        "smart-home",
+        "mcp",
+        "mcphub",
+        "home-assistant-dev"
+      ],
+      "category": "smart-home",
+      "env": {
+        "required": [],
+        "optional": [
+          "HA_DEV_CONTROL_TOKEN",
+          "HA_DEV_TOKEN",
+          "HA_DEV_URL",
+          "NODE_TLS_REJECT_UNAUTHORIZED"
+        ]
+      },
+      "infisical_keys": [
+        "HA_DEV_CONTROL_TOKEN",
+        "HA_DEV_TOKEN",
+        "HA_DEV_URL",
+        "NODE_TLS_REJECT_UNAUTHORIZED"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "home-assistant-father",
+      "version": "1.0.0",
+      "description": "Secondary Home Assistant REST API bridge.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "home_assistant_father_mcp.js",
+      "path": "home-assistant-father",
+      "tags": [
+        "smart-home",
+        "mcp",
+        "mcphub",
+        "home-assistant-father"
+      ],
+      "category": "smart-home",
+      "env": {
+        "required": [],
+        "optional": [
+          "HA_FATHER_TOKEN",
+          "HA_FATHER_URL",
+          "NODE_TLS_REJECT_UNAUTHORIZED"
+        ]
+      },
+      "infisical_keys": [
+        "HA_FATHER_TOKEN",
+        "HA_FATHER_URL",
+        "NODE_TLS_REJECT_UNAUTHORIZED"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "jarvis",
+      "version": "1.0.0",
+      "description": "Jarvis Hub Admin: status, logs, settings, RAG search, host files.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "jarvis_mcp.js",
+      "path": "jarvis",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "jarvis"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "HERMES_API_KEY",
+          "HOST_ROOT",
+          "JARVIS_API_URL",
+          "JARVIS_INTERNAL_SECRET",
+          "JARVIS_STACK_ID",
+          "KOMODO_API_KEY",
+          "KOMODO_API_SECRET",
+          "KOMODO_API_URL",
+          "KOMODO_SERVER_ID"
+        ]
+      },
+      "infisical_keys": [
+        "HERMES_API_KEY",
+        "HOST_ROOT",
+        "JARVIS_API_URL",
+        "JARVIS_INTERNAL_SECRET",
+        "JARVIS_STACK_ID",
+        "KOMODO_API_KEY",
+        "KOMODO_API_SECRET",
+        "KOMODO_API_URL",
+        "KOMODO_SERVER_ID"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "jellyfin",
+      "version": "1.0.0",
+      "description": "Jellyfin media server: libraries, search, streams, playback.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "index.mjs",
+      "path": "jellyfin",
+      "tags": [
+        "media",
+        "mcp",
+        "mcphub",
+        "jellyfin"
+      ],
+      "category": "media",
+      "env": {
+        "required": [],
+        "optional": [
+          "JELLYFIN_API_KEY",
+          "JELLYFIN_URL"
+        ]
+      },
+      "infisical_keys": [
+        "JELLYFIN_API_KEY",
+        "JELLYFIN_URL"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "linkedin",
+      "version": "1.0.0",
+      "description": "LinkedIn profile reader and post publisher.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "linkedin_mcp.js",
+      "path": "linkedin",
+      "tags": [
+        "comms",
+        "mcp",
+        "mcphub",
+        "linkedin"
+      ],
+      "category": "comms",
+      "env": {
+        "required": [],
+        "optional": [
+          "LINKEDIN_ACCESS_TOKEN"
+        ]
+      },
+      "infisical_keys": [
+        "LINKEDIN_ACCESS_TOKEN"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "m365",
+      "version": "1.0.0",
+      "description": "Microsoft 365 / Outlook Graph API: mail, Teams, SharePoint.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "server.mjs",
+      "path": "m365",
+      "tags": [
+        "comms",
+        "mcp",
+        "mcphub",
+        "m365"
+      ],
+      "category": "comms",
+      "env": {
+        "required": [],
+        "optional": [
+          "AZURE_CLIENT_ID",
+          "AZURE_CLIENT_SECRET",
+          "AZURE_TENANT_ID"
+        ]
+      },
+      "infisical_keys": [
+        "AZURE_CLIENT_ID",
+        "AZURE_CLIENT_SECRET",
+        "AZURE_TENANT_ID"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "mcphub",
+      "version": "1.0.0",
+      "description": "MCPHub Admin: list/reload/toggle servers, logs, cache control.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "mcphub_mcp.js",
+      "path": "mcphub",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "mcphub"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "MCPHUB_API_URL",
+          "MCPHUB_TOKEN"
+        ]
+      },
+      "infisical_keys": [
+        "MCPHUB_API_URL",
+        "MCPHUB_TOKEN"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "mobile-link",
+      "version": "1.0.0",
+      "description": "Android device link: battery, status, SMS, notifications, ring.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "mobile_link_mcp.js",
+      "path": "mobile-link",
+      "tags": [
+        "devices",
+        "mcp",
+        "mcphub",
+        "mobile-link"
+      ],
+      "category": "devices",
+      "env": {
+        "required": [],
+        "optional": [
+          "ADB_HOST",
+          "ADB_SSH_KEY",
+          "ADB_SSH_USER",
+          "HA_TAILSCALE_URL",
+          "HERMES_API_KEY",
+          "HUB_SHARED_SECRET",
+          "JARVIS_HUB_URL",
+          "MOBILE_LINK_TOKEN",
+          "VIRTUAL_ANDROID_ADB"
+        ]
+      },
+      "infisical_keys": [
+        "ADB_HOST",
+        "ADB_SSH_KEY",
+        "ADB_SSH_USER",
+        "HA_TAILSCALE_URL",
+        "HERMES_API_KEY",
+        "HUB_SHARED_SECRET",
+        "JARVIS_HUB_URL",
+        "MOBILE_LINK_TOKEN",
+        "VIRTUAL_ANDROID_ADB"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "notebook-worker",
+      "version": "1.0.0",
+      "description": "Windows 11 Notebook worker: health, exec, standby, Paseo, GUI.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "notebook_worker_mcp.js",
+      "path": "notebook-worker",
+      "tags": [
+        "infra",
+        "mcp",
+        "mcphub",
+        "notebook-worker"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "LENOVO_EXTRA_MACS",
+          "LENOVO_HOST",
+          "LENOVO_LAN_HOST",
+          "LENOVO_LAN_MAC",
+          "LENOVO_PASEO_PORT",
+          "NOTEBOOK_HOST",
+          "NOTEBOOK_LAN_HOST",
+          "NOTEBOOK_WINDOWS_MCP_PORT"
+        ]
+      },
+      "infisical_keys": [
+        "LENOVO_EXTRA_MACS",
+        "LENOVO_HOST",
+        "LENOVO_LAN_HOST",
+        "LENOVO_LAN_MAC",
+        "LENOVO_PASEO_PORT",
+        "NOTEBOOK_HOST",
+        "NOTEBOOK_LAN_HOST",
+        "NOTEBOOK_WINDOWS_MCP_PORT"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "openwrt",
+      "version": "1.0.0",
+      "description": "OpenWrt router uapi-mcp binary connector (WiFi, DHCP, firewall, WireGuard).",
+      "transport": "stdio",
+      "runtime": "binary",
+      "entry": "uapi-mcp",
+      "path": "openwrt",
+      "tags": [
+        "infra",
+        "openwrt",
+        "router",
+        "mcp"
+      ],
+      "category": "infra",
+      "env": {
+        "required": [],
+        "optional": [
+          "OPENWRT_URL",
+          "OPENWRT_USERNAME",
+          "OPENWRT_PASSWORD"
+        ]
+      },
+      "infisical_keys": [
+        "OPENWRT_URL",
+        "OPENWRT_USERNAME",
+        "OPENWRT_PASSWORD"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "postgres",
+      "version": "1.0.0",
+      "description": "PostgreSQL inspector: tables, schema, read-only SQL queries.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "postgres_mcp.js",
+      "path": "postgres",
+      "tags": [
+        "data",
+        "mcp",
+        "mcphub",
+        "postgres"
+      ],
+      "category": "data",
+      "env": {
+        "required": [],
+        "optional": [
+          "MCPHUB_POSTGRES_PASSWORD",
+          "PG_DATABASE",
+          "PG_HOST",
+          "PG_PASSWORD",
+          "PG_PORT",
+          "PG_USER"
+        ]
+      },
+      "infisical_keys": [
+        "MCPHUB_POSTGRES_PASSWORD",
+        "PG_DATABASE",
+        "PG_HOST",
+        "PG_PASSWORD",
+        "PG_PORT",
+        "PG_USER"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "printer",
+      "version": "1.0.0",
+      "description": "Network printer & scanner: print PDF, ADF scan, toner/status.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "printer_mcp.js",
+      "path": "printer",
+      "tags": [
+        "devices",
+        "mcp",
+        "mcphub",
+        "printer"
+      ],
+      "category": "devices",
+      "env": {
+        "required": [],
+        "optional": [
+          "HA_MCP_URL",
+          "HA_SWITCH_ENTITY",
+          "PRINTER_ESCL_PORT",
+          "PRINTER_HOST",
+          "PRINTER_MAC",
+          "PRINTER_NAME",
+          "PRINTER_PATH",
+          "PRINTER_PORT",
+          "PRINTER_SERIAL",
+          "PRINTER_UUID"
+        ]
+      },
+      "infisical_keys": [
+        "HA_MCP_URL",
+        "HA_SWITCH_ENTITY",
+        "PRINTER_ESCL_PORT",
+        "PRINTER_HOST",
+        "PRINTER_MAC",
+        "PRINTER_NAME",
+        "PRINTER_PATH",
+        "PRINTER_PORT",
+        "PRINTER_SERIAL",
+        "PRINTER_UUID"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "rocketchat",
+      "version": "1.0.0",
+      "description": "Rocket.Chat rooms, read/send messages.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "rocketchat_mcp.js",
+      "path": "rocketchat",
+      "tags": [
+        "comms",
+        "mcp",
+        "mcphub",
+        "rocketchat"
+      ],
+      "category": "comms",
+      "env": {
+        "required": [],
+        "optional": [
+          "ROCKETCHAT_TOKEN",
+          "ROCKETCHAT_URL",
+          "ROCKETCHAT_USER_ID"
+        ]
+      },
+      "infisical_keys": [
+        "ROCKETCHAT_TOKEN",
+        "ROCKETCHAT_URL",
+        "ROCKETCHAT_USER_ID"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "screenpipe",
+      "version": "1.0.0",
+      "description": "Screenpipe OCR & audio timeline search.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "screenpipe_mcp.js",
+      "path": "screenpipe",
+      "tags": [
+        "search",
+        "mcp",
+        "mcphub",
+        "screenpipe"
+      ],
+      "category": "search",
+      "env": {
+        "required": [],
+        "optional": [
+          "SCREENPIPE_FALLBACK_IP",
+          "SCREENPIPE_HOST",
+          "SCREENPIPE_PORT"
+        ]
+      },
+      "infisical_keys": [
+        "SCREENPIPE_FALLBACK_IP",
+        "SCREENPIPE_HOST",
+        "SCREENPIPE_PORT"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "searxng",
+      "version": "1.0.0",
+      "description": "SearXNG privacy-first web, news, Reddit, GitHub, and HN search.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "searxng_mcp.js",
+      "path": "searxng",
+      "tags": [
+        "search",
+        "mcp",
+        "mcphub",
+        "searxng"
+      ],
+      "category": "search",
+      "env": {
+        "required": [],
+        "optional": [
+          "SEARXNG_HOST",
+          "SEARXNG_PORT"
+        ]
+      },
+      "infisical_keys": [
+        "SEARXNG_HOST",
+        "SEARXNG_PORT"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "shiori",
+      "version": "1.0.0",
+      "description": "Shiori bookmark manager: save and search bookmarks.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "shiori_mcp.js",
+      "path": "shiori",
+      "tags": [
+        "search",
+        "mcp",
+        "mcphub",
+        "shiori"
+      ],
+      "category": "search",
+      "env": {
+        "required": [],
+        "optional": [
+          "SHIORI_HOST",
+          "SHIORI_KEY",
+          "SHIORI_PORT"
+        ]
+      },
+      "infisical_keys": [
+        "SHIORI_HOST",
+        "SHIORI_KEY",
+        "SHIORI_PORT"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "signal",
+      "version": "1.0.0",
+      "description": "Signal Messenger: read/send messages, contacts, groups.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "signal_mcp.js",
+      "path": "signal",
+      "tags": [
+        "comms",
+        "mcp",
+        "mcphub",
+        "signal"
+      ],
+      "category": "comms",
+      "env": {
+        "required": [],
+        "optional": [
+          "SIGNAL_API_BASE"
+        ]
+      },
+      "infisical_keys": [
+        "SIGNAL_API_BASE"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "social-poster",
+      "version": "1.0.0",
+      "description": "Social video publisher (Reels/TikTok) and job status.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "social_poster_mcp.js",
+      "path": "social-poster",
+      "tags": [
+        "comms",
+        "mcp",
+        "mcphub",
+        "social-poster"
+      ],
+      "category": "comms",
+      "env": {
+        "required": [],
+        "optional": [
+          "INSTAGRAM_ACCESS_TOKEN",
+          "INSTAGRAM_ACCOUNT_ID",
+          "TIKTOK_ACCESS_TOKEN"
+        ]
+      },
+      "infisical_keys": [
+        "INSTAGRAM_ACCESS_TOKEN",
+        "INSTAGRAM_ACCOUNT_ID",
+        "TIKTOK_ACCESS_TOKEN"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "sports-streams",
+      "version": "1.0.0",
+      "description": "Live sports schedule and stream lookup.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "sports_stream_mcp.js",
+      "path": "sports-streams",
+      "tags": [
+        "media",
+        "mcp",
+        "mcphub",
+        "sports-streams"
+      ],
+      "category": "media",
+      "env": {
+        "required": [],
+        "optional": [
+          "EASYPROXY_URL",
+          "VAVOO_URL"
+        ]
+      },
+      "infisical_keys": [
+        "EASYPROXY_URL",
+        "VAVOO_URL"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "sqlite",
+      "version": "1.0.0",
+      "description": "SQLite inspector: databases, tables, schema, SQL queries.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "sqlite_mcp.js",
+      "path": "sqlite",
+      "tags": [
+        "data",
+        "mcp",
+        "mcphub",
+        "sqlite"
+      ],
+      "category": "data",
+      "env": {
+        "required": [],
+        "optional": []
+      },
+      "infisical_keys": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "steam",
+      "version": "1.0.0",
+      "description": "Steam library, recently played, achievements, friends, news.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "steam_mcp.js",
+      "path": "steam",
+      "tags": [
+        "media",
+        "mcp",
+        "mcphub",
+        "steam"
+      ],
+      "category": "media",
+      "env": {
+        "required": [],
+        "optional": [
+          "STEAM_API_KEY",
+          "STEAM_ID"
+        ]
+      },
+      "infisical_keys": [
+        "STEAM_API_KEY",
+        "STEAM_ID"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "vault-autofill",
+      "version": "1.0.0",
+      "description": "Zero-exposure Playwright browser autofill without plaintext passwords.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "vault_autofill_mcp.js",
+      "path": "vault-autofill",
+      "tags": [
+        "security",
+        "mcp",
+        "mcphub",
+        "vault-autofill"
+      ],
+      "category": "security",
+      "env": {
+        "required": [],
+        "optional": [
+          "PLAYWRIGHT_MCP_URL"
+        ]
+      },
+      "infisical_keys": [
+        "PLAYWRIGHT_MCP_URL"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "vaultwarden",
+      "version": "1.0.0",
+      "description": "Vaultwarden/Bitwarden vault search, read/write, and TOTP.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "vaultwarden_mcp.mjs",
+      "path": "vaultwarden",
+      "tags": [
+        "security",
+        "mcp",
+        "mcphub",
+        "vaultwarden"
+      ],
+      "category": "security",
+      "env": {
+        "required": [],
+        "optional": [
+          "BW_ALLOWED_COLLECTION_ID",
+          "BW_CLIENTID",
+          "BW_CLIENTSECRET",
+          "BW_PASSWORD",
+          "VAULTWARDEN_URL"
+        ]
+      },
+      "infisical_keys": [
+        "BW_ALLOWED_COLLECTION_ID",
+        "BW_CLIENTID",
+        "BW_CLIENTSECRET",
+        "BW_PASSWORD",
+        "VAULTWARDEN_URL"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "viral-assets",
+      "version": "1.0.0",
+      "description": "Media assets and trends (Pixabay, Freesound, trends, prices).",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "viral_assets_mcp.js",
+      "path": "viral-assets",
+      "tags": [
+        "media",
+        "mcp",
+        "mcphub",
+        "viral-assets"
+      ],
+      "category": "media",
+      "env": {
+        "required": [],
+        "optional": [
+          "FREESOUND_API_KEY",
+          "PIXABAY_API_KEY"
+        ]
+      },
+      "infisical_keys": [
+        "FREESOUND_API_KEY",
+        "PIXABAY_API_KEY"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "windows-mcp",
+      "version": "1.0.0",
+      "description": "Gated Windows MCP proxy: power status, actions, startup.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "windows_mcp_proxy.js",
+      "path": "windows-mcp",
+      "tags": [
+        "devices",
+        "mcp",
+        "mcphub",
+        "windows-mcp"
+      ],
+      "category": "devices",
+      "env": {
+        "required": [],
+        "optional": [
+          "GAMING_PC_EXTRA_MACS",
+          "GAMING_PC_HOST",
+          "GAMING_PC_LAN_HOST",
+          "GAMING_PC_LAN_MAC",
+          "HA_DESK_POWER_BOOLEAN",
+          "HA_DESK_SWITCH",
+          "HA_MCP_URL",
+          "HA_OPENWRT_WOL_BUTTON",
+          "WINDOWS_MCP_PORT"
+        ]
+      },
+      "infisical_keys": [
+        "GAMING_PC_EXTRA_MACS",
+        "GAMING_PC_HOST",
+        "GAMING_PC_LAN_HOST",
+        "GAMING_PC_LAN_MAC",
+        "HA_DESK_POWER_BOOLEAN",
+        "HA_DESK_SWITCH",
+        "HA_MCP_URL",
+        "HA_OPENWRT_WOL_BUTTON",
+        "WINDOWS_MCP_PORT"
+      ],
+      "enabled_by_default": true
+    },
+    {
+      "name": "youtube",
+      "version": "1.0.0",
+      "description": "YouTube search, transcripts/captions, and channel feeds.",
+      "transport": "stdio",
+      "runtime": "node",
+      "entry": "youtube_mcp.js",
+      "path": "youtube",
+      "tags": [
+        "media",
+        "mcp",
+        "mcphub",
+        "youtube"
+      ],
+      "category": "media",
+      "env": {
+        "required": [],
+        "optional": [
+          "GOOGLE_MCP_CLIENT_ID",
+          "GOOGLE_MCP_CLIENT_SECRET",
+          "GOOGLE_MCP_DIR",
+          "YOUTUBE_API_KEY"
+        ]
+      },
+      "infisical_keys": [
+        "GOOGLE_MCP_CLIENT_ID",
+        "GOOGLE_MCP_CLIENT_SECRET",
+        "GOOGLE_MCP_DIR",
+        "YOUTUBE_API_KEY"
+      ],
+      "enabled_by_default": true
+    }
+  ],
+  "store_connectors": [
+    {
+      "name": "github",
+      "package": "@modelcontextprotocol/server-github",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "paperless",
+      "package": "paperless-ngx-mcp",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "media-arr",
+      "package": "mcp-arr-server",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "tavily",
+      "package": "tavily-mcp",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "context7",
+      "package": "@upstash/context7-mcp",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "sequential-thinking",
+      "package": "@modelcontextprotocol/server-sequential-thinking",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "rea",
+      "package": "rea-agents",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "komodo",
+      "package": "komodo-mcp-server",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "google",
+      "package": "google-services-mcp",
+      "runtime": "node",
+      "transport": "stdio"
+    },
+    {
+      "name": "google-colab",
+      "package": "git+https://github.com/googlecolab/colab-mcp",
+      "runtime": "uvx",
+      "transport": "stdio"
+    }
+  ]
+}

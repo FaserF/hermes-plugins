@@ -1,0 +1,33 @@
+{
+  "name": "blackboard",
+  "version": "1.0.0",
+  "description": "Multi-agent blackboard: shared notes, status keys, and locks.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "blackboard_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "blackboard"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "PGDATABASE",
+      "PGHOST",
+      "PGPASSWORD",
+      "PGPORT",
+      "PGUSER"
+    ]
+  },
+  "infisical_keys": [
+    "PGDATABASE",
+    "PGHOST",
+    "PGPASSWORD",
+    "PGPORT",
+    "PGUSER"
+  ],
+  "enabled_by_default": true
+}

@@ -1,0 +1,31 @@
+{
+  "name": "home-assistant-dev",
+  "version": "1.0.0",
+  "description": "Dev Home Assistant REST API bridge (config check, logs, deploy).",
+  "category": "smart-home",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "home_assistant_dev_mcp.js",
+  "tags": [
+    "smart-home",
+    "mcp",
+    "mcphub",
+    "home-assistant-dev"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "HA_DEV_CONTROL_TOKEN",
+      "HA_DEV_TOKEN",
+      "HA_DEV_URL",
+      "NODE_TLS_REJECT_UNAUTHORIZED"
+    ]
+  },
+  "infisical_keys": [
+    "HA_DEV_CONTROL_TOKEN",
+    "HA_DEV_TOKEN",
+    "HA_DEV_URL",
+    "NODE_TLS_REJECT_UNAUTHORIZED"
+  ],
+  "enabled_by_default": true
+}

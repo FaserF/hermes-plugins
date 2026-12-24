@@ -1,0 +1,29 @@
+{
+  "name": "gitguardian",
+  "version": "1.0.0",
+  "description": "GitGuardian secret-leak scanning, incidents, and honeytokens.",
+  "category": "security",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "gitguardian_mcp.js",
+  "tags": [
+    "security",
+    "mcp",
+    "mcphub",
+    "gitguardian"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "GITGUARDIAN_API_KEY",
+      "GITGUARDIAN_API_URL",
+      "GITGUARDIAN_TOKEN"
+    ]
+  },
+  "infisical_keys": [
+    "GITGUARDIAN_API_KEY",
+    "GITGUARDIAN_API_URL",
+    "GITGUARDIAN_TOKEN"
+  ],
+  "enabled_by_default": true
+}

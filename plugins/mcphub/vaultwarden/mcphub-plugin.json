@@ -1,0 +1,33 @@
+{
+  "name": "vaultwarden",
+  "version": "1.0.0",
+  "description": "Vaultwarden/Bitwarden vault search, read/write, and TOTP.",
+  "category": "security",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "vaultwarden_mcp.mjs",
+  "tags": [
+    "security",
+    "mcp",
+    "mcphub",
+    "vaultwarden"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "BW_ALLOWED_COLLECTION_ID",
+      "BW_CLIENTID",
+      "BW_CLIENTSECRET",
+      "BW_PASSWORD",
+      "VAULTWARDEN_URL"
+    ]
+  },
+  "infisical_keys": [
+    "BW_ALLOWED_COLLECTION_ID",
+    "BW_CLIENTID",
+    "BW_CLIENTSECRET",
+    "BW_PASSWORD",
+    "VAULTWARDEN_URL"
+  ],
+  "enabled_by_default": true
+}

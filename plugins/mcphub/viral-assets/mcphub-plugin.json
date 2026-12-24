@@ -1,0 +1,27 @@
+{
+  "name": "viral-assets",
+  "version": "1.0.0",
+  "description": "Media assets and trends (Pixabay, Freesound, trends, prices).",
+  "category": "media",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "viral_assets_mcp.js",
+  "tags": [
+    "media",
+    "mcp",
+    "mcphub",
+    "viral-assets"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "FREESOUND_API_KEY",
+      "PIXABAY_API_KEY"
+    ]
+  },
+  "infisical_keys": [
+    "FREESOUND_API_KEY",
+    "PIXABAY_API_KEY"
+  ],
+  "enabled_by_default": true
+}

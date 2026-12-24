@@ -1,0 +1,25 @@
+{
+  "name": "signal",
+  "version": "1.0.0",
+  "description": "Signal Messenger: read/send messages, contacts, groups.",
+  "category": "comms",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "signal_mcp.js",
+  "tags": [
+    "comms",
+    "mcp",
+    "mcphub",
+    "signal"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "SIGNAL_API_BASE"
+    ]
+  },
+  "infisical_keys": [
+    "SIGNAL_API_BASE"
+  ],
+  "enabled_by_default": true
+}

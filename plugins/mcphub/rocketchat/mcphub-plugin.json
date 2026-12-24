@@ -1,0 +1,29 @@
+{
+  "name": "rocketchat",
+  "version": "1.0.0",
+  "description": "Rocket.Chat rooms, read/send messages.",
+  "category": "comms",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "rocketchat_mcp.js",
+  "tags": [
+    "comms",
+    "mcp",
+    "mcphub",
+    "rocketchat"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "ROCKETCHAT_TOKEN",
+      "ROCKETCHAT_URL",
+      "ROCKETCHAT_USER_ID"
+    ]
+  },
+  "infisical_keys": [
+    "ROCKETCHAT_TOKEN",
+    "ROCKETCHAT_URL",
+    "ROCKETCHAT_USER_ID"
+  ],
+  "enabled_by_default": true
+}

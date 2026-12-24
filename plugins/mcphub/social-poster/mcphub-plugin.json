@@ -1,0 +1,29 @@
+{
+  "name": "social-poster",
+  "version": "1.0.0",
+  "description": "Social video publisher (Reels/TikTok) and job status.",
+  "category": "comms",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "social_poster_mcp.js",
+  "tags": [
+    "comms",
+    "mcp",
+    "mcphub",
+    "social-poster"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "INSTAGRAM_ACCESS_TOKEN",
+      "INSTAGRAM_ACCOUNT_ID",
+      "TIKTOK_ACCESS_TOKEN"
+    ]
+  },
+  "infisical_keys": [
+    "INSTAGRAM_ACCESS_TOKEN",
+    "INSTAGRAM_ACCOUNT_ID",
+    "TIKTOK_ACCESS_TOKEN"
+  ],
+  "enabled_by_default": true
+}

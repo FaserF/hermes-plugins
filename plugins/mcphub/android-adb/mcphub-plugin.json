@@ -1,0 +1,31 @@
+{
+  "name": "android-adb",
+  "version": "1.0.0",
+  "description": "ADB device automation: screenshots, UI dump, tap, swipe, APK, shell.",
+  "category": "devices",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "android_adb_mcp.js",
+  "tags": [
+    "devices",
+    "mcp",
+    "mcphub",
+    "android-adb"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "ADB_HOST",
+      "ADB_SSH_KEY",
+      "ADB_SSH_USER",
+      "USE_LOCAL_ADB"
+    ]
+  },
+  "infisical_keys": [
+    "ADB_HOST",
+    "ADB_SSH_KEY",
+    "ADB_SSH_USER",
+    "USE_LOCAL_ADB"
+  ],
+  "enabled_by_default": true
+}

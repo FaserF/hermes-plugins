@@ -1,0 +1,29 @@
+{
+  "name": "m365",
+  "version": "1.0.0",
+  "description": "Microsoft 365 / Outlook Graph API: mail, Teams, SharePoint.",
+  "category": "comms",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "server.mjs",
+  "tags": [
+    "comms",
+    "mcp",
+    "mcphub",
+    "m365"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "AZURE_CLIENT_ID",
+      "AZURE_CLIENT_SECRET",
+      "AZURE_TENANT_ID"
+    ]
+  },
+  "infisical_keys": [
+    "AZURE_CLIENT_ID",
+    "AZURE_CLIENT_SECRET",
+    "AZURE_TENANT_ID"
+  ],
+  "enabled_by_default": true
+}

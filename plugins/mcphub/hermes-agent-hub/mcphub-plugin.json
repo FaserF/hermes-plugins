@@ -1,0 +1,41 @@
+{
+  "name": "hermes-agent-hub",
+  "version": "1.0.0",
+  "description": "Hermes Hub Bridge: RAG, memory, cron, Kanban, A2A, Telegram, skills.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "hermes_agent_hub_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "hermes-agent-hub"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "HERMES_API_KEY",
+      "HOST_ROOT",
+      "JARVIS_API_URL",
+      "JARVIS_INTERNAL_SECRET",
+      "JARVIS_STACK_ID",
+      "KOMODO_API_KEY",
+      "KOMODO_API_SECRET",
+      "KOMODO_API_URL",
+      "KOMODO_SERVER_ID"
+    ]
+  },
+  "infisical_keys": [
+    "HERMES_API_KEY",
+    "HOST_ROOT",
+    "JARVIS_API_URL",
+    "JARVIS_INTERNAL_SECRET",
+    "JARVIS_STACK_ID",
+    "KOMODO_API_KEY",
+    "KOMODO_API_SECRET",
+    "KOMODO_API_URL",
+    "KOMODO_SERVER_ID"
+  ],
+  "enabled_by_default": true
+}

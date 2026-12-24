@@ -1,0 +1,27 @@
+{
+  "name": "firecrawl",
+  "version": "1.0.0",
+  "description": "Firecrawl web scraper (Markdown extraction) and web/people search.",
+  "category": "search",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "firecrawl_mcp.js",
+  "tags": [
+    "search",
+    "mcp",
+    "mcphub",
+    "firecrawl"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "FIRECRAWL_API_KEY",
+      "FIRECRAWL_API_URL"
+    ]
+  },
+  "infisical_keys": [
+    "FIRECRAWL_API_KEY",
+    "FIRECRAWL_API_URL"
+  ],
+  "enabled_by_default": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "linkedin",
+  "version": "1.0.0",
+  "description": "LinkedIn profile reader and post publisher.",
+  "category": "comms",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "linkedin_mcp.js",
+  "tags": [
+    "comms",
+    "mcp",
+    "mcphub",
+    "linkedin"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "LINKEDIN_ACCESS_TOKEN"
+    ]
+  },
+  "infisical_keys": [
+    "LINKEDIN_ACCESS_TOKEN"
+  ],
+  "enabled_by_default": true
+}

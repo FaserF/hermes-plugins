@@ -1,0 +1,29 @@
+{
+  "name": "home-assistant-father",
+  "version": "1.0.0",
+  "description": "Secondary Home Assistant REST API bridge.",
+  "category": "smart-home",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "home_assistant_father_mcp.js",
+  "tags": [
+    "smart-home",
+    "mcp",
+    "mcphub",
+    "home-assistant-father"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "HA_FATHER_TOKEN",
+      "HA_FATHER_URL",
+      "NODE_TLS_REJECT_UNAUTHORIZED"
+    ]
+  },
+  "infisical_keys": [
+    "HA_FATHER_TOKEN",
+    "HA_FATHER_URL",
+    "NODE_TLS_REJECT_UNAUTHORIZED"
+  ],
+  "enabled_by_default": true
+}

@@ -1,0 +1,21 @@
+{
+  "name": "sqlite",
+  "version": "1.0.0",
+  "description": "SQLite inspector: databases, tables, schema, SQL queries.",
+  "category": "data",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "sqlite_mcp.js",
+  "tags": [
+    "data",
+    "mcp",
+    "mcphub",
+    "sqlite"
+  ],
+  "env": {
+    "required": [],
+    "optional": []
+  },
+  "infisical_keys": [],
+  "enabled_by_default": true
+}

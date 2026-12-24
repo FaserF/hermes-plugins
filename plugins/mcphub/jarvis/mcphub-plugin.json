@@ -1,0 +1,41 @@
+{
+  "name": "jarvis",
+  "version": "1.0.0",
+  "description": "Jarvis Hub Admin: status, logs, settings, RAG search, host files.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "jarvis_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "jarvis"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "HERMES_API_KEY",
+      "HOST_ROOT",
+      "JARVIS_API_URL",
+      "JARVIS_INTERNAL_SECRET",
+      "JARVIS_STACK_ID",
+      "KOMODO_API_KEY",
+      "KOMODO_API_SECRET",
+      "KOMODO_API_URL",
+      "KOMODO_SERVER_ID"
+    ]
+  },
+  "infisical_keys": [
+    "HERMES_API_KEY",
+    "HOST_ROOT",
+    "JARVIS_API_URL",
+    "JARVIS_INTERNAL_SECRET",
+    "JARVIS_STACK_ID",
+    "KOMODO_API_KEY",
+    "KOMODO_API_SECRET",
+    "KOMODO_API_URL",
+    "KOMODO_SERVER_ID"
+  ],
+  "enabled_by_default": true
+}

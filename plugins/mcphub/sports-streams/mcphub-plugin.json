@@ -1,0 +1,27 @@
+{
+  "name": "sports-streams",
+  "version": "1.0.0",
+  "description": "Live sports schedule and stream lookup.",
+  "category": "media",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "sports_stream_mcp.js",
+  "tags": [
+    "media",
+    "mcp",
+    "mcphub",
+    "sports-streams"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "EASYPROXY_URL",
+      "VAVOO_URL"
+    ]
+  },
+  "infisical_keys": [
+    "EASYPROXY_URL",
+    "VAVOO_URL"
+  ],
+  "enabled_by_default": true
+}

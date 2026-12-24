@@ -1,0 +1,35 @@
+{
+  "name": "postgres",
+  "version": "1.0.0",
+  "description": "PostgreSQL inspector: tables, schema, read-only SQL queries.",
+  "category": "data",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "postgres_mcp.js",
+  "tags": [
+    "data",
+    "mcp",
+    "mcphub",
+    "postgres"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "MCPHUB_POSTGRES_PASSWORD",
+      "PG_DATABASE",
+      "PG_HOST",
+      "PG_PASSWORD",
+      "PG_PORT",
+      "PG_USER"
+    ]
+  },
+  "infisical_keys": [
+    "MCPHUB_POSTGRES_PASSWORD",
+    "PG_DATABASE",
+    "PG_HOST",
+    "PG_PASSWORD",
+    "PG_PORT",
+    "PG_USER"
+  ],
+  "enabled_by_default": true
+}

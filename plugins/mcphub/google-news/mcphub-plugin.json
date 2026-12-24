@@ -1,0 +1,21 @@
+{
+  "name": "google-news",
+  "version": "1.0.0",
+  "description": "Google News RSS headlines and topic feeds.",
+  "category": "search",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "google_news_mcp.js",
+  "tags": [
+    "search",
+    "mcp",
+    "mcphub",
+    "google-news"
+  ],
+  "env": {
+    "required": [],
+    "optional": []
+  },
+  "infisical_keys": [],
+  "enabled_by_default": true
+}

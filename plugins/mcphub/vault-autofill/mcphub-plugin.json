@@ -1,0 +1,25 @@
+{
+  "name": "vault-autofill",
+  "version": "1.0.0",
+  "description": "Zero-exposure Playwright browser autofill without plaintext passwords.",
+  "category": "security",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "vault_autofill_mcp.js",
+  "tags": [
+    "security",
+    "mcp",
+    "mcphub",
+    "vault-autofill"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "PLAYWRIGHT_MCP_URL"
+    ]
+  },
+  "infisical_keys": [
+    "PLAYWRIGHT_MCP_URL"
+  ],
+  "enabled_by_default": true
+}

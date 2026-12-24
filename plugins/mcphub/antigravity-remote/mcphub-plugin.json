@@ -1,0 +1,39 @@
+{
+  "name": "antigravity-remote",
+  "version": "1.0.0",
+  "description": "Antigravity Cloud Pool: quota checks, remote sessions, diffs.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "antigravity_remote_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "antigravity-remote"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "AGY_BIN",
+      "AGY_RECOMMENDATIONS_FILE",
+      "AGY_REMOTE_STATE_FILE",
+      "AGY_REPOS_INDEX_FILE",
+      "OMNIROUTE_URL",
+      "PASEO_API_KEY",
+      "PASEO_HOST",
+      "PASEO_PORT"
+    ]
+  },
+  "infisical_keys": [
+    "AGY_BIN",
+    "AGY_RECOMMENDATIONS_FILE",
+    "AGY_REMOTE_STATE_FILE",
+    "AGY_REPOS_INDEX_FILE",
+    "OMNIROUTE_URL",
+    "PASEO_API_KEY",
+    "PASEO_HOST",
+    "PASEO_PORT"
+  ],
+  "enabled_by_default": true
+}

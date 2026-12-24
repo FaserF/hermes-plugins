@@ -1,0 +1,27 @@
+{
+  "name": "searxng",
+  "version": "1.0.0",
+  "description": "SearXNG privacy-first web, news, Reddit, GitHub, and HN search.",
+  "category": "search",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "searxng_mcp.js",
+  "tags": [
+    "search",
+    "mcp",
+    "mcphub",
+    "searxng"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "SEARXNG_HOST",
+      "SEARXNG_PORT"
+    ]
+  },
+  "infisical_keys": [
+    "SEARXNG_HOST",
+    "SEARXNG_PORT"
+  ],
+  "enabled_by_default": true
+}

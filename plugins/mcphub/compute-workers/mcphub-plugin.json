@@ -1,0 +1,21 @@
+{
+  "name": "compute-workers",
+  "version": "1.0.0",
+  "description": "Compute worker orchestration and remote command execution (Dell/Oracle).",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "compute_workers_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "compute-workers"
+  ],
+  "env": {
+    "required": [],
+    "optional": []
+  },
+  "infisical_keys": [],
+  "enabled_by_default": true
+}

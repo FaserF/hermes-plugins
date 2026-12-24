@@ -1,0 +1,41 @@
+{
+  "name": "mobile-link",
+  "version": "1.0.0",
+  "description": "Android device link: battery, status, SMS, notifications, ring.",
+  "category": "devices",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "mobile_link_mcp.js",
+  "tags": [
+    "devices",
+    "mcp",
+    "mcphub",
+    "mobile-link"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "ADB_HOST",
+      "ADB_SSH_KEY",
+      "ADB_SSH_USER",
+      "HA_TAILSCALE_URL",
+      "HERMES_API_KEY",
+      "HUB_SHARED_SECRET",
+      "JARVIS_HUB_URL",
+      "MOBILE_LINK_TOKEN",
+      "VIRTUAL_ANDROID_ADB"
+    ]
+  },
+  "infisical_keys": [
+    "ADB_HOST",
+    "ADB_SSH_KEY",
+    "ADB_SSH_USER",
+    "HA_TAILSCALE_URL",
+    "HERMES_API_KEY",
+    "HUB_SHARED_SECRET",
+    "JARVIS_HUB_URL",
+    "MOBILE_LINK_TOKEN",
+    "VIRTUAL_ANDROID_ADB"
+  ],
+  "enabled_by_default": true
+}

@@ -1,0 +1,29 @@
+{
+  "name": "cloudflare",
+  "version": "1.0.0",
+  "description": "Cloudflare DNS & edge: records, cache purge, failover.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "cloudflare_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "cloudflare"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "CF_ACCOUNT_ID",
+      "CF_API_TOKEN",
+      "CF_ZONE_ID"
+    ]
+  },
+  "infisical_keys": [
+    "CF_ACCOUNT_ID",
+    "CF_API_TOKEN",
+    "CF_ZONE_ID"
+  ],
+  "enabled_by_default": true
+}

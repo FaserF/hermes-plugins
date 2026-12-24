@@ -1,0 +1,29 @@
+{
+  "name": "screenpipe",
+  "version": "1.0.0",
+  "description": "Screenpipe OCR & audio timeline search.",
+  "category": "search",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "screenpipe_mcp.js",
+  "tags": [
+    "search",
+    "mcp",
+    "mcphub",
+    "screenpipe"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "SCREENPIPE_FALLBACK_IP",
+      "SCREENPIPE_HOST",
+      "SCREENPIPE_PORT"
+    ]
+  },
+  "infisical_keys": [
+    "SCREENPIPE_FALLBACK_IP",
+    "SCREENPIPE_HOST",
+    "SCREENPIPE_PORT"
+  ],
+  "enabled_by_default": true
+}

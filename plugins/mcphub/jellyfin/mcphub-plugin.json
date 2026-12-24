@@ -1,0 +1,27 @@
+{
+  "name": "jellyfin",
+  "version": "1.0.0",
+  "description": "Jellyfin media server: libraries, search, streams, playback.",
+  "category": "media",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "index.mjs",
+  "tags": [
+    "media",
+    "mcp",
+    "mcphub",
+    "jellyfin"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "JELLYFIN_API_KEY",
+      "JELLYFIN_URL"
+    ]
+  },
+  "infisical_keys": [
+    "JELLYFIN_API_KEY",
+    "JELLYFIN_URL"
+  ],
+  "enabled_by_default": true
+}

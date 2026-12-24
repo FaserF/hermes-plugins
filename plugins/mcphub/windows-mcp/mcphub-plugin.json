@@ -1,0 +1,41 @@
+{
+  "name": "windows-mcp",
+  "version": "1.0.0",
+  "description": "Gated Windows MCP proxy: power status, actions, startup.",
+  "category": "devices",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "windows_mcp_proxy.js",
+  "tags": [
+    "devices",
+    "mcp",
+    "mcphub",
+    "windows-mcp"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "GAMING_PC_EXTRA_MACS",
+      "GAMING_PC_HOST",
+      "GAMING_PC_LAN_HOST",
+      "GAMING_PC_LAN_MAC",
+      "HA_DESK_POWER_BOOLEAN",
+      "HA_DESK_SWITCH",
+      "HA_MCP_URL",
+      "HA_OPENWRT_WOL_BUTTON",
+      "WINDOWS_MCP_PORT"
+    ]
+  },
+  "infisical_keys": [
+    "GAMING_PC_EXTRA_MACS",
+    "GAMING_PC_HOST",
+    "GAMING_PC_LAN_HOST",
+    "GAMING_PC_LAN_MAC",
+    "HA_DESK_POWER_BOOLEAN",
+    "HA_DESK_SWITCH",
+    "HA_MCP_URL",
+    "HA_OPENWRT_WOL_BUTTON",
+    "WINDOWS_MCP_PORT"
+  ],
+  "enabled_by_default": true
+}

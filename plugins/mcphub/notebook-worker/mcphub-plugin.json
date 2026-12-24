@@ -1,0 +1,39 @@
+{
+  "name": "notebook-worker",
+  "version": "1.0.0",
+  "description": "Windows 11 Notebook worker: health, exec, standby, Paseo, GUI.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "notebook_worker_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "notebook-worker"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "LENOVO_EXTRA_MACS",
+      "LENOVO_HOST",
+      "LENOVO_LAN_HOST",
+      "LENOVO_LAN_MAC",
+      "LENOVO_PASEO_PORT",
+      "NOTEBOOK_HOST",
+      "NOTEBOOK_LAN_HOST",
+      "NOTEBOOK_WINDOWS_MCP_PORT"
+    ]
+  },
+  "infisical_keys": [
+    "LENOVO_EXTRA_MACS",
+    "LENOVO_HOST",
+    "LENOVO_LAN_HOST",
+    "LENOVO_LAN_MAC",
+    "LENOVO_PASEO_PORT",
+    "NOTEBOOK_HOST",
+    "NOTEBOOK_LAN_HOST",
+    "NOTEBOOK_WINDOWS_MCP_PORT"
+  ],
+  "enabled_by_default": true
+}

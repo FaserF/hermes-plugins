@@ -1,0 +1,33 @@
+{
+  "name": "google-keep",
+  "version": "1.0.0",
+  "description": "Google Keep notes, shopping lists, and checklists.",
+  "category": "comms",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "google_keep_mcp.js",
+  "tags": [
+    "comms",
+    "mcp",
+    "mcphub",
+    "google-keep"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "GOOGLE_KEEP_ANDROID_ID",
+      "GOOGLE_KEEP_CLIENT_SIG",
+      "GOOGLE_KEEP_EMAIL",
+      "GOOGLE_MASTER_TOKEN",
+      "HA_MCP_URL"
+    ]
+  },
+  "infisical_keys": [
+    "GOOGLE_KEEP_ANDROID_ID",
+    "GOOGLE_KEEP_CLIENT_SIG",
+    "GOOGLE_KEEP_EMAIL",
+    "GOOGLE_MASTER_TOKEN",
+    "HA_MCP_URL"
+  ],
+  "enabled_by_default": true
+}

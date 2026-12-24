@@ -1,0 +1,27 @@
+{
+  "name": "steam",
+  "version": "1.0.0",
+  "description": "Steam library, recently played, achievements, friends, news.",
+  "category": "media",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "steam_mcp.js",
+  "tags": [
+    "media",
+    "mcp",
+    "mcphub",
+    "steam"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "STEAM_API_KEY",
+      "STEAM_ID"
+    ]
+  },
+  "infisical_keys": [
+    "STEAM_API_KEY",
+    "STEAM_ID"
+  ],
+  "enabled_by_default": true
+}

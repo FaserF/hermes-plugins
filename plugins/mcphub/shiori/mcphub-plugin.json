@@ -1,0 +1,29 @@
+{
+  "name": "shiori",
+  "version": "1.0.0",
+  "description": "Shiori bookmark manager: save and search bookmarks.",
+  "category": "search",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "shiori_mcp.js",
+  "tags": [
+    "search",
+    "mcp",
+    "mcphub",
+    "shiori"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "SHIORI_HOST",
+      "SHIORI_KEY",
+      "SHIORI_PORT"
+    ]
+  },
+  "infisical_keys": [
+    "SHIORI_HOST",
+    "SHIORI_KEY",
+    "SHIORI_PORT"
+  ],
+  "enabled_by_default": true
+}

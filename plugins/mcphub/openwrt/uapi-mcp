@@ -1,0 +1,3 @@
+#!/bin/sh
+# Placeholder wrapper: point MCPHub to installed uapi-mcp binary
+exec uapi-mcp "$@"

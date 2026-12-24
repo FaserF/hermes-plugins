@@ -1,0 +1,43 @@
+{
+  "name": "printer",
+  "version": "1.0.0",
+  "description": "Network printer & scanner: print PDF, ADF scan, toner/status.",
+  "category": "devices",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "printer_mcp.js",
+  "tags": [
+    "devices",
+    "mcp",
+    "mcphub",
+    "printer"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "HA_MCP_URL",
+      "HA_SWITCH_ENTITY",
+      "PRINTER_ESCL_PORT",
+      "PRINTER_HOST",
+      "PRINTER_MAC",
+      "PRINTER_NAME",
+      "PRINTER_PATH",
+      "PRINTER_PORT",
+      "PRINTER_SERIAL",
+      "PRINTER_UUID"
+    ]
+  },
+  "infisical_keys": [
+    "HA_MCP_URL",
+    "HA_SWITCH_ENTITY",
+    "PRINTER_ESCL_PORT",
+    "PRINTER_HOST",
+    "PRINTER_MAC",
+    "PRINTER_NAME",
+    "PRINTER_PATH",
+    "PRINTER_PORT",
+    "PRINTER_SERIAL",
+    "PRINTER_UUID"
+  ],
+  "enabled_by_default": true
+}

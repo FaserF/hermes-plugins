@@ -1,0 +1,31 @@
+{
+  "name": "youtube",
+  "version": "1.0.0",
+  "description": "YouTube search, transcripts/captions, and channel feeds.",
+  "category": "media",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "youtube_mcp.js",
+  "tags": [
+    "media",
+    "mcp",
+    "mcphub",
+    "youtube"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "GOOGLE_MCP_CLIENT_ID",
+      "GOOGLE_MCP_CLIENT_SECRET",
+      "GOOGLE_MCP_DIR",
+      "YOUTUBE_API_KEY"
+    ]
+  },
+  "infisical_keys": [
+    "GOOGLE_MCP_CLIENT_ID",
+    "GOOGLE_MCP_CLIENT_SECRET",
+    "GOOGLE_MCP_DIR",
+    "YOUTUBE_API_KEY"
+  ],
+  "enabled_by_default": true
+}

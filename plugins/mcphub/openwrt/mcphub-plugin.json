@@ -1,0 +1,29 @@
+{
+  "name": "openwrt",
+  "version": "1.0.0",
+  "description": "OpenWrt router uapi-mcp binary connector (WiFi, DHCP, firewall, WireGuard).",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "binary",
+  "entry": "uapi-mcp",
+  "tags": [
+    "infra",
+    "openwrt",
+    "router",
+    "mcp"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "OPENWRT_URL",
+      "OPENWRT_USERNAME",
+      "OPENWRT_PASSWORD"
+    ]
+  },
+  "infisical_keys": [
+    "OPENWRT_URL",
+    "OPENWRT_USERNAME",
+    "OPENWRT_PASSWORD"
+  ],
+  "enabled_by_default": true
+}

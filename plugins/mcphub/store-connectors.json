@@ -1,0 +1,62 @@
+[
+  {
+    "name": "github",
+    "package": "@modelcontextprotocol/server-github",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "paperless",
+    "package": "paperless-ngx-mcp",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "media-arr",
+    "package": "mcp-arr-server",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "tavily",
+    "package": "tavily-mcp",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "context7",
+    "package": "@upstash/context7-mcp",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "sequential-thinking",
+    "package": "@modelcontextprotocol/server-sequential-thinking",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "rea",
+    "package": "rea-agents",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "komodo",
+    "package": "komodo-mcp-server",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "google",
+    "package": "google-services-mcp",
+    "runtime": "node",
+    "transport": "stdio"
+  },
+  {
+    "name": "google-colab",
+    "package": "git+https://github.com/googlecolab/colab-mcp",
+    "runtime": "uvx",
+    "transport": "stdio"
+  }
+]

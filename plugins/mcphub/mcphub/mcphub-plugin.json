@@ -1,0 +1,27 @@
+{
+  "name": "mcphub",
+  "version": "1.0.0",
+  "description": "MCPHub Admin: list/reload/toggle servers, logs, cache control.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "mcphub_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "mcphub"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "MCPHUB_API_URL",
+      "MCPHUB_TOKEN"
+    ]
+  },
+  "infisical_keys": [
+    "MCPHUB_API_URL",
+    "MCPHUB_TOKEN"
+  ],
+  "enabled_by_default": true
+}

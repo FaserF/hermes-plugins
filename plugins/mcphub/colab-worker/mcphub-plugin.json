@@ -1,0 +1,27 @@
+{
+  "name": "colab-worker",
+  "version": "1.0.0",
+  "description": "Google Colab GPU worker (A100/L4/T4): ML/render jobs and cluster status.",
+  "category": "infra",
+  "transport": "stdio",
+  "runtime": "node",
+  "entry": "colab_worker_mcp.js",
+  "tags": [
+    "infra",
+    "mcp",
+    "mcphub",
+    "colab-worker"
+  ],
+  "env": {
+    "required": [],
+    "optional": [
+      "COLAB_STATE_PATH",
+      "JULES_TOKENS_PATH"
+    ]
+  },
+  "infisical_keys": [
+    "COLAB_STATE_PATH",
+    "JULES_TOKENS_PATH"
+  ],
+  "enabled_by_default": true
+}
