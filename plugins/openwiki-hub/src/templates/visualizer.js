@@ -1,12 +1,14 @@
 import { VISUALIZER_STYLES } from "./visualizer_styles.js";
+import { THEME_INIT_SCRIPT, THEME_CYCLE_SCRIPT } from "./theme_helper.js";
 
 export function getVisualizerHtml(repo) {
   return `<!doctype html>
-<html lang="en" data-faserf-theme="dark" data-faserf-theme="dark" data-faserf-eco="app" data-static-export="false">
+<html lang="en" data-faserf-theme="dark" data-faserf-eco="app" data-static-export="false">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>${repo} · AetherCode Wiki</title>
+  <script>${THEME_INIT_SCRIPT}</script>
   <script src="https://cdn.jsdelivr.net/npm/force-graph@1.49.5/dist/force-graph.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.12/dist/purify.min.js"></script>
@@ -14,41 +16,42 @@ export function getVisualizerHtml(repo) {
   <link rel="stylesheet" href="/assets/faserf-tokens.css" />
   <link rel="stylesheet" href="/assets/faserf-themes.css" />
   <link rel="stylesheet" href="/assets/faserf-base.css" />
+  <link rel="stylesheet" href="/assets/faserf-ui-core.css" />
   <link rel="stylesheet" href="/assets/styles.css" />
   <style>
 ${VISUALIZER_STYLES}
   </style>
 </head>
 <body>
-<div class="topbar">
+<header class="topbar">
   <div class="brand">
-    <a href="/" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;">
-      <div class="brand-logo-icon">A</div>
-      <span style="font-weight:800;font-size:16px;letter-spacing:-0.02em;">AetherCode</span>
+    <a href="/" class="brand-home-link">
+      <div class="brand-logo-icon" aria-hidden="true">A</div>
+      <span class="brand-wordmark">AetherCode</span>
     </a>
     <div class="divider"></div>
-    <div class="cw-breadcrumbs">
+    <nav class="cw-breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="cw-sep">/</span>
       <span class="cw-current-repo">${repo}</span>
-    </div>
+    </nav>
   </div>
   <div class="spacer"></div>
   <div class="control">
-    <input class="search" id="search" type="search" placeholder="Search pages..." />
-    <select class="filter" id="filter"><option value="">All Types</option></select>
+    <input class="search" id="search" type="search" placeholder="Search pages..." aria-label="Search wiki pages" />
+    <select class="filter" id="filter" aria-label="Filter page type"><option value="">All Types</option></select>
   </div>
-  <button id="regen-btn" class="gen-btn" style="display:none;" onclick="triggerRegen()">Rebuild Index</button>
+  <button type="button" id="regen-btn" class="gen-btn" style="display:none;" onclick="triggerRegen()">Rebuild Index</button>
   <div class="live-pill" id="live"><span class="live-dot"></span><span id="live-text">Live</span></div>
-  <div class="icon-btn" id="toggle-graph" title="Toggle graph view">⛶</div>
-  <div class="icon-btn" id="theme" title="Toggle theme">◐</div>
-  <div id="auth-status-container" style="margin-left:8px;"></div>
-</div>
+  <button type="button" class="icon-btn" id="toggle-graph" title="Toggle graph view" aria-label="Toggle graph view">⛶</button>
+  <button type="button" class="icon-btn" id="theme" title="Toggle theme" aria-label="Switch theme (dark, oled, light)" onclick="cycleOpenWikiTheme()">◐</button>
+  <div id="auth-status-container" class="auth-status-container"></div>
+</header>
 <div id="status-banner" class="gen-banner" style="display:none;">
   <div class="gen-banner-top">
     <div class="gen-banner-title">
       <div class="gen-spinner" id="gen-spinner"></div>
-      <span id="gen-headline">Analyzing & Synthesizing Architecture...</span>
+      <span id="gen-headline">Analyzing &amp; Synthesizing Architecture...</span>
     </div>
     <div class="gen-stats">
       <span>Progress: <strong id="gen-pct">0%</strong></span>
@@ -60,8 +63,8 @@ ${VISUALIZER_STYLES}
   </div>
   <div class="gen-steps-track" id="gen-steps-track"></div>
 </div>
-<div class="main" id="main">
-  <nav class="sidebar" id="sidebar"></nav>
+<main class="main" id="main">
+  <nav class="sidebar" id="sidebar" aria-label="Wiki pages"></nav>
   <div id="graph">
     <div class="graph-overlay" id="graph-overlay">
       <div class="graph-hint" id="hint"><b>Drag</b> to pan · <b>Scroll</b> to zoom · <b>Click</b> a node to read</div>
@@ -74,9 +77,10 @@ ${VISUALIZER_STYLES}
       <div>Select a page to read it, or explore the graph.</div>
     </div>
   </div>
-</div>
+</main>
 <div class="toast" id="toast">Wiki updated</div>
 <script>
+  ${THEME_CYCLE_SCRIPT}
   window.__REPO__ = "${repo}";
 
   async function checkAuthStatus() {
@@ -85,12 +89,11 @@ ${VISUALIZER_STYLES}
       const data = await res.json();
       const container = document.getElementById("auth-status-container");
       if (data.authenticated) {
-        container.innerHTML = '<span style="font-size:12px;color:#38bdf8;font-weight:600;display:flex;align-items:center;gap:6px;">' +
-          '<span>●</span> ' + (data.profile?.first_name || data.user) + '</span>';
+        container.innerHTML = '<span class="vis-auth-user"><span>●</span> ' + (data.profile?.first_name || data.user) + '</span>';
         const regen = document.getElementById("regen-btn");
-        if (regen) regen.style.display = "inline-block";
+        if (regen) regen.style.display = "inline-flex";
       } else {
-        container.innerHTML = '<a href="/" style="font-size:12px;color:#94a3b8;text-decoration:none;border:1px solid rgba(255,255,255,0.1);padding:4px 8px;border-radius:6px;">Guest Mode</a>';
+        container.innerHTML = '<a href="/" class="vis-auth-guest">Guest Mode</a>';
       }
     } catch (e) {
       console.warn("Auth check error:", e);
@@ -148,7 +151,6 @@ ${VISUALIZER_STYLES}
         if (banner.style.display !== "none") {
           banner.style.display = "none";
           if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
-          // Trigger reload of graph & documentation
           window.location.reload();
         }
       } else {

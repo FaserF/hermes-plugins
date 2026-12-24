@@ -8,8 +8,8 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "@faserf/addon-ui": "^8.0.0",
-    "@faserf/tokens": "^8.0.0",
+    "@faserf/tokens": "^10.0.0",
+    "@faserf/ui-core": "^10.0.0",
     "openwiki": "^0.11.0",
     "pg": "^8.13.1"
   }
