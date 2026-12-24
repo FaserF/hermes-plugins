@@ -154,13 +154,24 @@ async function dispatchPaseoCloudSession({ title, prompt, repo, branch, account 
             repo,
             branch,
             account } } } };
-    const res = await httpJson(`http://${PASEO_HOST}:${PASEO_PORT}/mcp/agents`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${PASEO_API_KEY}`,
-        Accept: 'application/json, text/event-stream' },
-      body: payload,
-      timeout: 12000 });
+    let res;
+    try {
+      res = await httpJson(`http://${PASEO_HOST}:${PASEO_PORT}/_internal/mcp/agents`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${PASEO_API_KEY}`,
+          Accept: 'application/json, text/event-stream' },
+        body: payload,
+        timeout: 12000 });
+    } catch {
+      res = await httpJson(`http://${PASEO_HOST}:${PASEO_PORT}/mcp/agents`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${PASEO_API_KEY}`,
+          Accept: 'application/json, text/event-stream' },
+        body: payload,
+        timeout: 12000 });
+    }
     const sc = res?.result?.structuredContent || res?.result || {};
     return sc.agentId || sc.id || null;
   } catch {
