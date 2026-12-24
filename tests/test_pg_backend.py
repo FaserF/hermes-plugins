@@ -82,8 +82,14 @@ def test_pgvector_tools_remember_profile_forget_real_sql() -> None:
     assert remember_res["key"] == "backup_time"
     sql_dump = "\n".join(sql for sql, _ in conn.cur.executed)
     assert "INSERT INTO semantic_preferences" in sql_dump
+    assert "valid_until = NULL" in sql_dump
     assert "INSERT INTO rag_chunks" in sql_dump
+    assert "COALESCE(EXCLUDED.embedding, rag_chunks.embedding)" in sql_dump
     assert conn.commits >= 1
+
+    # Sync pgvector_compact via tool dispatcher also works cleanly
+    compact_res = json.loads(provider.handle_tool_call("pgvector_compact", {"routine_days": 30}))
+    assert compact_res["status"] == "completed"
 
     profile_res = json.loads(provider.handle_tool_call("pgvector_profile", {"category": "infra_ops"}))
     assert profile_res["preferences"][0]["key"] == "backup_time"

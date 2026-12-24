@@ -94,9 +94,14 @@ async def test_embedder_bridge_and_pg19_hybrid_rrf() -> None:
 
     sql = bridge.build_pg19_hybrid_sql(limit=5, source_type="infra_doc")
     assert "vector(384)" in sql
-    assert "to_tsvector('german'" in sql
+    assert "tsv_simple" in sql
+    assert "plainto_tsquery('simple'" in sql
+    assert "to_tsvector('german'" not in sql
     assert "similarity(" in sql
     assert "FULL OUTER JOIN" in sql
+
+    fallback_sql = bridge.build_pg19_hybrid_sql(limit=5, source_type="infra_doc", use_tsv_column=False)
+    assert "to_tsvector('simple', coalesce(content, ''))" in fallback_sql
 
     conn = FakePgConn(
         rows=[
@@ -190,3 +195,11 @@ async def test_retention_compaction_preserves_decisions_incidents_corrections() 
 
     deletes = [args[0] for sql, args in conn.executed if sql.startswith("DELETE")]
     assert deletes == [["log1", "log2"]]
+    upserts = [sql for sql, _ in conn.executed if "ON CONFLICT (chunk_id)" in sql]
+    assert len(upserts) == 1
+    assert "DO UPDATE SET" in upserts[0]
+
+    # Async pgvector_compact helper works directly in running event loop
+    compact_res = await retention_mod.pgvector_compact(conn, routine_days=30, embedder=bridge)
+    assert compact_res["status"] == "completed"
+    assert compact_res["removed"] == 2

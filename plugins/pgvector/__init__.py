@@ -25,6 +25,10 @@ for _extra_lib in (os.getenv("HERMES_EXTRA_LIB_DIR", "").strip(), "/opt/data/lib
     if _extra_lib and os.path.isdir(_extra_lib) and _extra_lib not in sys.path:
         sys.path.insert(0, _extra_lib)
 
+from .autopilot_feedback import (  # noqa: E402
+    enforce_autopilot_vetoes,
+    handle_autopilot_callback,
+)
 from .embedder_bridge import TieredEmbedderBridge  # noqa: E402
 from .pg_backend import (  # noqa: E402
     insert_episodic_turn,
@@ -40,14 +44,14 @@ from .pg_ops import (  # noqa: E402
     query_falkor_entities,
     redact_text,
 )
-from .pg_tools import TOOL_SCHEMAS, run_tool  # noqa: E402
+from .pg_tools import TOOL_SCHEMAS, pgvector_compact_async, run_tool  # noqa: E402
 from .preference_feedback import handle_telegram_callback, handle_telegram_reaction  # noqa: E402
 from .recall_formatter import (  # noqa: E402
     format_folded_recall_html,
     format_recall_context_block,
     should_emit_standalone_bubble,
 )
-from .retention_compactor import CompactionReport, compact_routine_logs  # noqa: E402
+from .retention_compactor import CompactionReport, compact_routine_logs, pgvector_compact  # noqa: E402
 
 logger = logging.getLogger("hermes.plugins.pgvector")
 
@@ -326,8 +330,12 @@ __all__ = [
     "PgVectorMemoryProvider",
     "TieredEmbedderBridge",
     "compact_routine_logs",
+    "enforce_autopilot_vetoes",
     "format_folded_recall_html",
+    "handle_autopilot_callback",
     "handle_telegram_callback",
     "handle_telegram_reaction",
+    "pgvector_compact",
+    "pgvector_compact_async",
     "register",
 ]
