@@ -30,7 +30,7 @@ Mandatory operational guidelines and standards for AI coding agents (Antigravity
 * **Exception Hygiene:**
   * NEVER use `raise e`. ALWAYS use `raise ... from e` or a naked `raise` to preserve tracebacks.
   * Silent failures (`except: pass`) are strictly forbidden. Always log at `warning` or `debug` level.
-  * **Unified Logging:** Use `faserf_ha_templates.logging_base` (integrations), `faserf_addon_sdk.logging_utils` (add-ons/apps), and `createFaserfLogger` (`@faserf/ui-core`) per [`docs/logging.md`](docs/logging.md) so backend & frontend errors land redacted in HA logs with ring buffers and AI JSONL export.
+  * **Unified Logging:** Use `faserf_ha_templates.logging_base` (integrations), `faserf_addon_sdk.logging_utils` (add-ons/apps), and `createFaserfLogger` (`@faserf/ui-core`) per `docs/logging.md` so backend & frontend errors land redacted in HA logs with ring buffers and AI JSONL export.
 * **Type Safety & Linting:** Strict typing (`mypy` / `pyright`), Python `ruff` format and linting, Go `golangci-lint`, JavaScript/TypeScript `eslint`.
 * **Testing:** All new features or bug fixes must include corresponding unit tests (`pytest`, `go test`, `npm test`). Never weaken existing test assertions.
 * **Strict UTF-8 & Emoji Integrity:** Always read and write files with explicit `encoding="utf-8"` (never use PowerShell `Set-Content`/`Out-File` without `-Encoding utf8`, and never write CP1252/Latin-1). Never introduce `?` emoji substitutions, `\ufffd`, or UTF-8 mojibake.

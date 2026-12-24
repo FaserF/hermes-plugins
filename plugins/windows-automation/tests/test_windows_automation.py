@@ -11,8 +11,8 @@ PLUGIN_DIR = Path(__file__).resolve().parent.parent
 if str(PLUGIN_DIR) not in sys.path:
     sys.path.insert(0, str(PLUGIN_DIR))
 
-from engine import WindowsAutomationEngine, is_ad_title
-from permissions_inspector import WindowsPermissionsInspector
+from engine import WindowsAutomationEngine, is_ad_title  # noqa: E402
+from permissions_inspector import WindowsPermissionsInspector  # noqa: E402
 
 
 def test_rule_load_save_and_toggle(tmp_path: Path) -> None:

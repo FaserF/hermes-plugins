@@ -94,7 +94,7 @@ All personal IDs, topic thread IDs, and service endpoints are strictly loaded fr
 
 - Plugin manifests (`plugin.yaml`) document provided hooks, tools, and dashboard APIs inside each plugin directory.
 - Shared vector contracts come from [`faserf-ai-core`](https://github.com/FaserF/repo-template).
-- Telegram routing, reply footers, custom HA commands, live cards, and the native Hermes platform connector live in [`FaserF/AegisBot`](https://github.com/FaserF/AegisBot) (`hermes_plugin/aegisbot`).
+- Telegram routing, reply footers, custom HA commands, live cards, and the native Hermes platform connector live in `FaserF/AegisBot` (`hermes_plugin/aegisbot`).
 
 ## 🔗 Automatic FaserF Ecosystem Connectors
 
