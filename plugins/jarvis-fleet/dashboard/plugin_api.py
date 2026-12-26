@@ -2,7 +2,7 @@
 
 Provides read-only, secret-free health telemetry and domain summary endpoints
 for the self-hosted fleet surrounding Hermes (Jarvis Hub, OmniRoute, MCPHub,
-Home Assistant, AGY quotas, finance, GameSeerr, shop, news, and memory graph).
+Home Assistant, AGY quotas, finance, NexScore discovery, shop, news, and memory graph).
 """
 
 from __future__ import annotations

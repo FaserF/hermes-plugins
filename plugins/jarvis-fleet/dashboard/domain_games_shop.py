@@ -1,4 +1,4 @@
-"""GameSeerr discovery and Digital Shop Studio status endpoints migrated from Jarvis Hub."""
+"""NexScore discovery and Digital Shop Studio status endpoints migrated from Jarvis Hub."""
 
 from __future__ import annotations
 

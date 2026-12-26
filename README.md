@@ -52,7 +52,7 @@ No extra runtime configuration keys detected — uses repository defaults.
 | Plugin | Path | Description |
 | :--- | :--- | :--- |
 | **PGVector Memory** | [`plugins/pgvector/`](plugins/pgvector/) | Hybrid PG19 `vector(384)` HNSW + German `tsvector`/`pg_trgm` RRF memory provider with tiered ONNX embeddings, feedback learning, folded recall HTML, and 30-day compaction |
-| **Jarvis Fleet** | [`plugins/jarvis-fleet/`](plugins/jarvis-fleet/) | Unified Webapp & Desktop fleet health, AGY quota, finance, GameSeerr, shop, news, and memory summary API |
+| **Jarvis Fleet** | [`plugins/jarvis-fleet/`](plugins/jarvis-fleet/) | Unified Webapp & Desktop fleet health, AGY quota, finance, NexScore discovery, shop, news, and memory summary API |
 | **OmniDesk** | [`plugins/omnidesk/`](plugins/omnidesk/) | Rust HID/keyboard/ambilight/tray daemon, firmware tools, and Windows 11 LampArray UMDF driver |
 | **OpenWiki Hub** | [`plugins/openwiki-hub/`](plugins/openwiki-hub/) | Living repository wiki explorer & architecture visualizer web app |
 | **Windows Automation** | [`plugins/windows-automation/`](plugins/windows-automation/) | Tasker-compatible Windows rule engine, Ad-Silence auto-mute, and unified permissions inspector |

@@ -76,7 +76,7 @@ function synthesizeRepoRecommendation(r, idx) {
       source: 'antigravity-remote + openhands-miner',
     };
   }
-  if (name.toLowerCase().includes('jellyfin') || name.toLowerCase().includes('gamevault')) {
+  if (name.toLowerCase().includes('jellyfin') || name.toLowerCase().includes('nexscore')) {
     return {
       id: `rec-agy-${String(idx).padStart(3, '0')}-${name.toLowerCase()}`,
       repo: fullName,
