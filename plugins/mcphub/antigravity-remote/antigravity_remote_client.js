@@ -5,27 +5,30 @@ import https from 'node:https';
 import { execFile } from 'node:child_process';
 
 const OMNIROUTE_URL = process.env.OMNIROUTE_URL || 'http://omniroute:20128';
+const AGY_OVERVIEW_URL = process.env.AGY_OVERVIEW_URL || '';
+const AGY_OVERVIEW_FILE = process.env.AGY_OVERVIEW_FILE || '';
 const PASEO_HOST = process.env.PASEO_HOST || '127.0.0.1';
 const PASEO_PORT = process.env.PASEO_PORT || '6767';
-const PASEO_API_KEY = process.env.PASEO_API_KEY || 'REDACTED_API_KEY';
-const AGY_BIN = process.env.AGY_BIN || '/opt/docker/stacks/paseo/home/.local/bin/agy';
+const PASEO_API_KEY = process.env.PASEO_API_KEY || '';
+const AGY_BIN = process.env.AGY_BIN || 'agy';
 const STATE_FILE = process.env.AGY_REMOTE_STATE_FILE || '/app/data/antigravity_remote_sessions.json';
 export const REMOTE_WEB_URL = 'https://antigravity.google.com/remote';
 export const CLOUDCODE_URL = 'https://cloudcode-pa.googleapis.com';
 
-const DEFAULT_ACCOUNTS = [
-  'fabianseitz98@gmail.com',
-  'fmseitz98@gmail.com',
-  'ftuerkiye@gmail.com',
-  'reviewernetwork@gmail.com',
-  'juzzorneding@gmail.com',
-  'antigravitytst@gmail.com',
-  'antgravitydev@gmail.com',
-  'info.fseitz@gmail.com',
-  'antigravitythomas@gmail.com',
-  'agybernd@gmail.com',
-  'seppagy@gmail.com',
-];
+function loadConfiguredAccountsFromEnv() {
+  const rawJson = (process.env.AGY_ACCOUNTS_JSON || '').trim();
+  if (rawJson) {
+    try {
+      const parsed = JSON.parse(rawJson);
+      if (Array.isArray(parsed)) return parsed.map((e) => String(e).trim()).filter(Boolean);
+    } catch (err) {
+      process.stderr.write(`[antigravity-remote] Invalid AGY_ACCOUNTS_JSON: ${err.message}\n`);
+    }
+  }
+  const csv = (process.env.AGY_ACCOUNTS || '').trim();
+  if (!csv) return [];
+  return csv.split(',').map((e) => e.trim()).filter(Boolean);
+}
 
 export function loadJsonFile(filePath, fallback) {
   try {
@@ -92,7 +95,43 @@ export function httpJson(urlStr, options = {}) {
   });
 }
 
+export async function getLiveQuotaOverview() {
+  if (AGY_OVERVIEW_URL) {
+    try {
+      const headers = process.env.HERMES_API_KEY ? { Authorization: `Bearer ${process.env.HERMES_API_KEY}` } : {};
+      const data = await httpJson(AGY_OVERVIEW_URL, { headers, timeout: 6000 });
+      if (data && typeof data === 'object' && (data.accounts || data.overview || data.nodes)) {
+        return data.overview || data;
+      }
+    } catch (err) {
+      process.stderr.write(`[antigravity-remote] AGY_OVERVIEW_URL query note: ${err.message}\n`);
+    }
+  }
+  if (AGY_OVERVIEW_FILE && fs.existsSync(AGY_OVERVIEW_FILE)) {
+    const cached = loadJsonFile(AGY_OVERVIEW_FILE, null);
+    if (cached && typeof cached === 'object') return cached;
+  }
+  return null;
+}
+
 export async function getAgyAccounts() {
+  const overview = await getLiveQuotaOverview();
+  const ovAccounts = overview && Array.isArray(overview.accounts) ? overview.accounts : null;
+  if (ovAccounts && ovAccounts.length > 0) {
+    return ovAccounts.map((c, idx) => ({
+      index: idx + 1,
+      id: c.id || `agy-${idx + 1}`,
+      name: c.alias || c.name || c.email || `agy-account-${idx + 1}`,
+      email: c.email || c.name || `account-${idx + 1}`,
+      status: c.status || c.tos_status || 'active',
+      dailyLimit: Number(c.dailyLimit || 100),
+      quota5hRemainingPct: c.gemini_5h_pct ?? c.quota5hRemainingPct ?? null,
+      quotaWeeklyRemainingPct: c.gemini_weekly_pct ?? c.quotaWeeklyRemainingPct ?? null,
+      claude5hRemainingPct: c.claude_5h_pct ?? null,
+      claudeWeeklyRemainingPct: c.claude_weekly_pct ?? null,
+      source: 'live_overview',
+    }));
+  }
   try {
     const data = await httpJson(`${OMNIROUTE_URL}/api/providers`, { timeout: 6000 });
     const connections = Array.isArray(data) ? data : data.connections || data.providers || [];
@@ -106,23 +145,25 @@ export async function getAgyAccounts() {
         name: c.name || c.email || `agy-account-${idx + 1}`,
         email: c.email || c.name || `account-${idx + 1}`,
         status: c.testStatus || 'active',
-        dailyLimit: 100,
-        quota5hRemainingPct: 100,
-        quotaWeeklyRemainingPct: 100,
+        dailyLimit: Number(c.dailyLimit || 100),
+        quota5hRemainingPct: c.quota5hRemainingPct ?? c.remainingPct ?? null,
+        quotaWeeklyRemainingPct: c.quotaWeeklyRemainingPct ?? null,
+        source: 'omniroute',
       }));
     }
   } catch (err) {
     process.stderr.write(`[antigravity-remote] OmniRoute query note: ${err.message}\n`);
   }
-  return DEFAULT_ACCOUNTS.map((email, idx) => ({
+  return loadConfiguredAccountsFromEnv().map((email, idx) => ({
     index: idx + 1,
     id: `agy-${idx + 1}`,
     name: email,
     email,
-    status: 'active',
+    status: 'configured',
     dailyLimit: 100,
-    quota5hRemainingPct: 100,
-    quotaWeeklyRemainingPct: 100,
+    quota5hRemainingPct: null,
+    quotaWeeklyRemainingPct: null,
+    source: 'env',
   }));
 }
 

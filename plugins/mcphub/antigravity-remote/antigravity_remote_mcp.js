@@ -43,12 +43,14 @@ async function handleToolCall(rawName, args = {}) {
   if (name === 'agy_remote_get_quota') {
     const todayPrefix = new Date().toISOString().slice(0, 10);
     const todaySessions = (state.sessions || []).filter((s) => (s.createdAt || '').startsWith(todayPrefix));
-    const totalLimit = accounts.length * 100;
+    const totalLimit = accounts.reduce((sum, a) => sum + Number(a.dailyLimit || 100), 0);
     const totalUsed = todaySessions.length;
+    const liveSources = [...new Set(accounts.map((a) => a.source).filter(Boolean))];
     return {
       provider: 'antigravity-remote',
       webUrl: REMOTE_WEB_URL,
       apiEndpoint: `${CLOUDCODE_URL}/v1internal:retrieveUserQuotaSummary`,
+      sources: liveSources,
       accountsCount: accounts.length,
       totalLimit,
       totalUsed,
@@ -58,7 +60,7 @@ async function handleToolCall(rawName, args = {}) {
         return {
           ...acc,
           usedToday: used,
-          remainingToday: Math.max(0, acc.dailyLimit - used),
+          remainingToday: Math.max(0, Number(acc.dailyLimit || 100) - used),
         };
       }),
     };
@@ -128,7 +130,7 @@ async function handleToolCall(rawName, args = {}) {
     const title = String(args.title || prompt.slice(0, 72)).trim();
     const branch = String(args.branch || 'main').trim();
     const chosenAccount =
-      args.account || (accounts[Math.floor(Math.random() * accounts.length)] || {}).email || 'fabianseitz98@gmail.com';
+      args.account || (accounts[Math.floor(Math.random() * accounts.length)] || {}).email || 'auto';
     const sessionId = `agy-remote-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
     const paseoAgentId = await dispatchPaseoCloudSession({ title, prompt, repo, branch, account: chosenAccount });
     const sessionRecord = {

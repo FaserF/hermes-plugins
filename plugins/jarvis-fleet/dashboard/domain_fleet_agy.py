@@ -61,7 +61,12 @@ def _read_agy_overview_file() -> dict[str, Any] | None:
 
 @router.get("/fleet/nodes")
 async def fleet_nodes() -> dict[str, Any]:
-    """Return read-only health telemetry for configured fleet compute nodes."""
+    """Return fleet telemetry delegating to faserf-agy-suite plugin when available."""
+    suite_url = env_url("AGY_SUITE_PLUGIN_URL")
+    if suite_url:
+        res = await asyncio.to_thread(fetch_json, f"{suite_url}/fleet", headers=hub_api_headers())
+        if res.get("ok"):
+            return {"ts": int(time.time()), "source": "faserf_agy_suite", **res}
     nodes = await probe_services(_configured_nodes())
     up = sum(1 for item in nodes if item["ok"])
     configured = sum(1 for item in nodes if item["configured"])
@@ -74,7 +79,13 @@ async def fleet_nodes() -> dict[str, Any]:
 
 @router.get("/agy/overview")
 async def agy_overview() -> dict[str, Any]:
-    """Return cached, ToS-safe AGY quota & account rotation overview (no direct Google polling)."""
+    """Return cached, ToS-safe AGY quota & account rotation overview (delegates to faserf-agy-suite)."""
+    suite_url = env_url("AGY_SUITE_PLUGIN_URL")
+    if suite_url:
+        res = await asyncio.to_thread(fetch_json, f"{suite_url}/quota", headers=hub_api_headers())
+        if res.get("ok"):
+            return {"ts": int(time.time()), "source": "faserf_agy_suite", "ok": True, "overview": res}
+
     cached = await asyncio.to_thread(_read_agy_overview_file)
     if cached is not None:
         return {"ts": int(time.time()), "source": "local_cache", "ok": True, "overview": cached}
