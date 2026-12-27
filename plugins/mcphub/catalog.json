@@ -348,48 +348,6 @@
       "enabled_by_default": true
     },
     {
-      "name": "hermes-agent-hub",
-      "version": "1.0.0",
-      "description": "Hermes Hub Bridge: RAG, memory, cron, Kanban, A2A, Telegram, skills.",
-      "transport": "stdio",
-      "runtime": "node",
-      "entry": "hermes_agent_hub_mcp.js",
-      "path": "hermes-agent-hub",
-      "tags": [
-        "infra",
-        "mcp",
-        "mcphub",
-        "hermes-agent-hub"
-      ],
-      "category": "infra",
-      "env": {
-        "required": [],
-        "optional": [
-          "HERMES_API_KEY",
-          "HOST_ROOT",
-          "JARVIS_API_URL",
-          "JARVIS_INTERNAL_SECRET",
-          "JARVIS_STACK_ID",
-          "KOMODO_API_KEY",
-          "KOMODO_API_SECRET",
-          "KOMODO_API_URL",
-          "KOMODO_SERVER_ID"
-        ]
-      },
-      "infisical_keys": [
-        "HERMES_API_KEY",
-        "HOST_ROOT",
-        "JARVIS_API_URL",
-        "JARVIS_INTERNAL_SECRET",
-        "JARVIS_STACK_ID",
-        "KOMODO_API_KEY",
-        "KOMODO_API_SECRET",
-        "KOMODO_API_URL",
-        "KOMODO_SERVER_ID"
-      ],
-      "enabled_by_default": true
-    },
-    {
       "name": "home-assistant-dev",
       "version": "1.0.0",
       "description": "Dev Home Assistant REST API bridge (config check, logs, deploy).",
@@ -448,48 +406,6 @@
         "HA_FATHER_TOKEN",
         "HA_FATHER_URL",
         "NODE_TLS_REJECT_UNAUTHORIZED"
-      ],
-      "enabled_by_default": true
-    },
-    {
-      "name": "jarvis",
-      "version": "1.0.0",
-      "description": "Jarvis Hub Admin: status, logs, settings, RAG search, host files.",
-      "transport": "stdio",
-      "runtime": "node",
-      "entry": "jarvis_mcp.js",
-      "path": "jarvis",
-      "tags": [
-        "infra",
-        "mcp",
-        "mcphub",
-        "jarvis"
-      ],
-      "category": "infra",
-      "env": {
-        "required": [],
-        "optional": [
-          "HERMES_API_KEY",
-          "HOST_ROOT",
-          "JARVIS_API_URL",
-          "JARVIS_INTERNAL_SECRET",
-          "JARVIS_STACK_ID",
-          "KOMODO_API_KEY",
-          "KOMODO_API_SECRET",
-          "KOMODO_API_URL",
-          "KOMODO_SERVER_ID"
-        ]
-      },
-      "infisical_keys": [
-        "HERMES_API_KEY",
-        "HOST_ROOT",
-        "JARVIS_API_URL",
-        "JARVIS_INTERNAL_SECRET",
-        "JARVIS_STACK_ID",
-        "KOMODO_API_KEY",
-        "KOMODO_API_SECRET",
-        "KOMODO_API_URL",
-        "KOMODO_SERVER_ID"
       ],
       "enabled_by_default": true
     },
