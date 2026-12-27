@@ -72,7 +72,7 @@ flowchart TD
 ## 3. QMK Firmware Analysis (PR #26395) & Why Flashing Violates Requirements
 
 The user requested:
-> *"wenn möglich und sinnvoll eine custom firmware (QMK) flashen und genereieren, für Akko gibts aufjedenfall einen fertigen PR von einem anderen usw... KEIN Feature verlust, alles von der originalen firmware muss noch gehen, inkl. Bluetooth, dongle, volume usw. Auch LEDs! Beachte ich kann die tastaturen nicht aufschrauben, also nicht kaputt machen."*
+> *"Evaluate whether flashing custom QMK firmware is safe and feasible for the Akko 5075B Plus without losing any stock features (Bluetooth, 2.4 GHz dongle, volume controls, and LEDs). Because the keyboard cannot be opened, bricking must be avoided."*
 
 ### Exhaustive Evaluation of QMK PR #26395:
 
@@ -82,7 +82,7 @@ We inspected upstream PR [`qmk/qmk_firmware#26395`](https://github.com/qmk/qmk_f
 
    The author of PR #26395 states verbatim in the pull request description:
    > *"Bluetooth and 2.4GHz are deliberately out of scope — they are driven by a separate radio module behind a proprietary stack, so only wired USB is supported."*
-   **Conclusion:** Flashing this QMK firmware immediately destroys all Bluetooth and 2.4 GHz dongle connectivity, directly violating the **"KEIN Feature Verlust"** requirement.
+   **Conclusion:** Flashing this QMK firmware immediately destroys all Bluetooth and 2.4 GHz dongle connectivity, directly violating the **no feature loss** requirement.
 
 2. **Silicon / MCU Mismatch Risk (Brick Hazard):**
    - PR #26395 targets a **WB32** (Westberry Technology) ARM microcontroller with 96 MHz PCLK and specific ChibiOS WS2812 SPI divisor changes (`SCK = PCLK / WS2812_SPI_DIVISOR = 24`).

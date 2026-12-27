@@ -65,7 +65,7 @@ flowchart TD
 ## 3. Reverse-Engineering & Custom Firmware Safety Assessment
 
 The user requested:
-> *"davor bitte wenn möglich und sinnvoll eine custom firmware (QMK) flashen und genereieren... Solange testen und flashen bis wir damit flexibel 100% sauber und gut OmniDesk supporten können, KEIN Feature verlust, alles von der originalen firmware muss noch gehen... Beachte ich kann die tastaturen nicht aufschrauben, also nicht kaputt machen und sauber vorbereiten und testen."*
+> *"Evaluate whether flashing custom QMK firmware is safe and feasible for OmniDesk support while preserving every stock keyboard feature. Because the keyboard cannot be opened, changes must be prepared and verified without risking a brick."*
 
 ### Historical Reverse-Engineering Analysis (Sprite_tm / "Snake on a Keyboard"):
 
