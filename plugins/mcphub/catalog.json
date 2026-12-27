@@ -4,38 +4,6 @@
   "store_count": 10,
   "plugins": [
     {
-      "name": "android-adb",
-      "version": "1.0.0",
-      "description": "ADB device automation: screenshots, UI dump, tap, swipe, APK, shell.",
-      "transport": "stdio",
-      "runtime": "node",
-      "entry": "android_adb_mcp.js",
-      "path": "android-adb",
-      "tags": [
-        "devices",
-        "mcp",
-        "mcphub",
-        "android-adb"
-      ],
-      "category": "devices",
-      "env": {
-        "required": [],
-        "optional": [
-          "ADB_HOST",
-          "ADB_SSH_KEY",
-          "ADB_SSH_USER",
-          "USE_LOCAL_ADB"
-        ]
-      },
-      "infisical_keys": [
-        "ADB_HOST",
-        "ADB_SSH_KEY",
-        "ADB_SSH_USER",
-        "USE_LOCAL_ADB"
-      ],
-      "enabled_by_default": true
-    },
-    {
       "name": "antigravity-remote",
       "version": "1.0.0",
       "description": "Antigravity Cloud Pool: quota checks, remote sessions, diffs.",
@@ -634,48 +602,6 @@
       "infisical_keys": [
         "MCPHUB_API_URL",
         "MCPHUB_TOKEN"
-      ],
-      "enabled_by_default": true
-    },
-    {
-      "name": "mobile-link",
-      "version": "1.0.0",
-      "description": "Android device link: battery, status, SMS, notifications, ring.",
-      "transport": "stdio",
-      "runtime": "node",
-      "entry": "mobile_link_mcp.js",
-      "path": "mobile-link",
-      "tags": [
-        "devices",
-        "mcp",
-        "mcphub",
-        "mobile-link"
-      ],
-      "category": "devices",
-      "env": {
-        "required": [],
-        "optional": [
-          "ADB_HOST",
-          "ADB_SSH_KEY",
-          "ADB_SSH_USER",
-          "HA_TAILSCALE_URL",
-          "HERMES_API_KEY",
-          "HUB_SHARED_SECRET",
-          "JARVIS_HUB_URL",
-          "MOBILE_LINK_TOKEN",
-          "VIRTUAL_ANDROID_ADB"
-        ]
-      },
-      "infisical_keys": [
-        "ADB_HOST",
-        "ADB_SSH_KEY",
-        "ADB_SSH_USER",
-        "HA_TAILSCALE_URL",
-        "HERMES_API_KEY",
-        "HUB_SHARED_SECRET",
-        "JARVIS_HUB_URL",
-        "MOBILE_LINK_TOKEN",
-        "VIRTUAL_ANDROID_ADB"
       ],
       "enabled_by_default": true
     },
