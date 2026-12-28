@@ -1,4 +1,4 @@
-faserf-ai-core @ https://github.com/FaserF/repo-template/releases/download/v9.2.1/faserf_ai_core-9.2.1-py3-none-any.whl
+faserf-ai-core @ https://github.com/FaserF/repo-template/releases/download/v12.5.3/faserf_ai_core-12.5.3-py3-none-any.whl
 aiohttp>=3.10
 pyyaml>=6.0
 pytest>=8.3

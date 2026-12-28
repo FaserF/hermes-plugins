@@ -32,12 +32,6 @@ Modular `generic` project.
 
 **HTTP Routes:** `/agy/overview`, `/fleet/nodes`, `/games/discover`, `/health`, `/memory/status`, `/news/summary`, `/overview`, `/permissions`, `/rules`, `/rules/run`, `/rules/toggle`, `/shop/status`, `/summary`
 
-## 🔌 Integrations & Protocols
-
-| Integration | Protocol | Description |
-| :--- | :--- | :--- |
-| **Hermes Agent** | `auto-discovery` | Autonomous triage, chat & webhook bridge |
-
 ## 🛠️ Troubleshooting
 
 - Check application or Home Assistant logs with debug logging enabled.
