@@ -16,7 +16,7 @@ import {
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 const HA_URL = process.env.HA_FATHER_URL || 'https://127.0.0.1:8123';
-const HA_TOKEN = process.env.HA_FATHER_TOKEN || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI2ZmY2YWMxODFmNmI0MzUzYmFiYzk1OWNkNjg5NmEzNiIsImlhdCI6MTc5MzYyMDU0MywiZXhwIjoyMTA4OTgwNTQzfQ.hR8DQvZKw4vOyYnfMgVO2EGn0bDBp1ugueTjJWs2lxM';
+const HA_TOKEN = process.env.HA_FATHER_TOKEN || '';
 
 const server = new Server(
   {
