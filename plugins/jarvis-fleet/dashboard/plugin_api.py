@@ -7,15 +7,21 @@ Home Assistant, AGY quotas, finance, NexScore discovery, shop, news, and memory 
 
 from __future__ import annotations
 
+import sys
 import time
+from pathlib import Path
 from typing import Any
 
-from domain_common import env_url, probe_services
-from domain_finance import router as finance_router
-from domain_fleet_agy import router as fleet_agy_router
-from domain_games_shop import router as games_shop_router
-from domain_news_memory import router as news_memory_router
-from fastapi import APIRouter
+_DASH_DIR = str(Path(__file__).resolve().parent)
+if _DASH_DIR not in sys.path:
+    sys.path.insert(0, _DASH_DIR)
+
+from domain_common import env_url, probe_services  # noqa: E402
+from domain_finance import router as finance_router  # noqa: E402
+from domain_fleet_agy import router as fleet_agy_router  # noqa: E402
+from domain_games_shop import router as games_shop_router  # noqa: E402
+from domain_news_memory import router as news_memory_router  # noqa: E402
+from fastapi import APIRouter  # noqa: E402
 
 router = APIRouter()
 

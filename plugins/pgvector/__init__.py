@@ -320,8 +320,17 @@ def register(ctx: Any) -> None:
     """Register PgVectorMemoryProvider and Telegram feedback hooks with Hermes PluginManager."""
     ctx.register_memory_provider(PgVectorMemoryProvider())
     if hasattr(ctx, "register_hook"):
-        ctx.register_hook("telegram_callback_query", handle_telegram_callback)
-        ctx.register_hook("telegram_message_reaction", handle_telegram_reaction)
+        valid_hooks: Any = None
+        try:
+            from hermes_cli.plugins import VALID_HOOKS as valid_hooks
+        except ImportError:
+            valid_hooks = getattr(ctx, "supported_hooks", None)
+        for hook_name, handler in (
+            ("telegram_callback_query", handle_telegram_callback),
+            ("telegram_message_reaction", handle_telegram_reaction),
+        ):
+            if valid_hooks is None or hook_name in valid_hooks:
+                ctx.register_hook(hook_name, handler)
     logger.info("pgvector plugin v2.1 registered (standalone_bubble=disabled)")
 
 
